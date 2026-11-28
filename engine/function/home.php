@@ -1,7 +1,8 @@
 <?php
 
 const HOME_TIMEZONE = 'America/Sao_Paulo';
-const HOME_SERVER_SAVE_HOUR = 3;
+const HOME_GAME_SERVER_TIMEZONE = 'UTC';
+const HOME_DEFAULT_SERVER_SAVE_TIME = '09:00:00';
 const HOME_ACTIVITY_LIMIT = 6;
 const HOME_ACTIVITY_CACHE_SECONDS = 60;
 const HOME_STATS_CACHE_SECONDS = 300;
@@ -95,13 +96,31 @@ function home_describe_time_ago($timestamp) {
 	return $elapsedDays === 1.0 ? 'ontem' : 'há ' . $elapsedDays . ' dias';
 }
 
+function home_server_snapshot() {
+	static $snapshot = null;
+	if ($snapshot === null) {
+		$snapshot = server_info_load_snapshot();
+	}
+	return $snapshot;
+}
+
+function home_server_save_time_of_day() {
+	$snapshot = home_server_snapshot();
+	$configuredTime = isset($snapshot['config']['globalServerSaveTime']) ? $snapshot['config']['globalServerSaveTime'] : HOME_DEFAULT_SERVER_SAVE_TIME;
+	if (!preg_match('/^(\d{1,2}):(\d{2})/', $configuredTime, $timeMatch)) {
+		preg_match('/^(\d{1,2}):(\d{2})/', HOME_DEFAULT_SERVER_SAVE_TIME, $timeMatch);
+	}
+	return array('hour' => (int) $timeMatch[1], 'minute' => (int) $timeMatch[2]);
+}
+
 function home_next_server_save() {
-	$now = new DateTime('now', home_timezone());
-	$nextServerSave = (clone $now)->setTime(HOME_SERVER_SAVE_HOUR, 0, 0);
-	if ($nextServerSave <= $now) {
+	$serverSaveTime = home_server_save_time_of_day();
+	$gameServerNow = new DateTime('now', new DateTimeZone(HOME_GAME_SERVER_TIMEZONE));
+	$nextServerSave = (clone $gameServerNow)->setTime($serverSaveTime['hour'], $serverSaveTime['minute'], 0);
+	if ($nextServerSave <= $gameServerNow) {
 		$nextServerSave->modify('+1 day');
 	}
-	return $nextServerSave;
+	return $nextServerSave->setTimezone(home_timezone());
 }
 
 function home_describe_time_until($targetDate) {
@@ -116,7 +135,7 @@ function home_describe_time_until($targetDate) {
 }
 
 function home_describe_rates() {
-	$snapshot = server_info_load_snapshot();
+	$snapshot = home_server_snapshot();
 	$serverConfig = $snapshot['config'];
 	$experienceStages = isset($snapshot['stages']['experienceStages']) ? $snapshot['stages']['experienceStages'] : array();
 

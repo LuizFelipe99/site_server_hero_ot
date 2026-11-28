@@ -127,8 +127,8 @@
 			<div class="home-calendar-agenda">
 				<h3>Todo dia</h3>
 				<ul class="home-agenda-list">
-					<li><i class="fa fa-refresh"></i><div><b>03:00 · Server save</b><span>O servidor reinicia e aplica as atualizações.</span></div></li>
-					<li><i class="fa fa-star"></i><div><b>03:00 · Novos boostados</b><span>Criatura e boss boostados trocam a cada server save.</span></div></li>
+					<li><i class="fa fa-refresh"></i><div><b><?php echo $home_next_server_save->format('H:i'); ?> · Server save</b><span>O servidor reinicia e aplica as atualizações.</span></div></li>
+					<li><i class="fa fa-star"></i><div><b><?php echo $home_next_server_save->format('H:i'); ?> · Novos boostados</b><span>Criatura e boss boostados trocam a cada server save.</span></div></li>
 				</ul>
 
 				<h3>Eventos do mês</h3>
