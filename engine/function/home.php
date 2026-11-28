@@ -13,17 +13,42 @@ function home_timezone() {
 	return new DateTimeZone(HOME_TIMEZONE);
 }
 
+const HOME_CACHE_DIRECTORY = 'engine/cache';
+
+function home_cache_path($cacheName) {
+	return HOME_CACHE_DIRECTORY . '/home_' . $cacheName . '.json';
+}
+
+function home_read_cache($cachePath, $lifetimeSeconds) {
+	if (!is_file($cachePath) || time() >= filemtime($cachePath) + $lifetimeSeconds) {
+		return array('hit' => false);
+	}
+	$decoded = json_decode((string) file_get_contents($cachePath), true);
+	if (!is_array($decoded) || !array_key_exists('value', $decoded)) {
+		return array('hit' => false);
+	}
+	return array('hit' => true, 'value' => $decoded['value']);
+}
+
+function home_can_write_cache($cachePath) {
+	if (is_file($cachePath)) {
+		return is_writable($cachePath);
+	}
+	return is_dir(HOME_CACHE_DIRECTORY) && is_writable(HOME_CACHE_DIRECTORY);
+}
+
 function home_load_cached($cacheName, $lifetimeSeconds, $loader) {
-	$cache = new Cache('engine/cache/' . $cacheName);
-	$cache->setExpiration($lifetimeSeconds);
-	if (!$cache->hasExpired()) {
-		return $cache->load();
+	$cachePath = home_cache_path($cacheName);
+	$cached = home_read_cache($cachePath, $lifetimeSeconds);
+	if ($cached['hit']) {
+		return $cached['value'];
 	}
 
-	$content = $loader();
-	$cache->setContent($content);
-	$cache->save();
-	return $content;
+	$value = $loader();
+	if (home_can_write_cache($cachePath)) {
+		file_put_contents($cachePath, json_encode(array('value' => $value)), LOCK_EX);
+	}
+	return $value;
 }
 
 function home_player_visibility_sql() {
