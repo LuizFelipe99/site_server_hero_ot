@@ -656,7 +656,7 @@
 	$config['free_sex_change'] = false;
 
 	// Do you need to have premium account to create a guild?
-	$config['guild_require_premium'] = true;
+	$config['guild_require_premium'] = false;
 
 	// There is a TFS 1.3 bug related to guild nicks
 	// https://github.com/otland/forgottenserver/issues/2561
