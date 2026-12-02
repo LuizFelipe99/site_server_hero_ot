@@ -15,6 +15,7 @@ return array(
 			'Tasks: a lista agora tem só monstros com teleporte, separada em fácil, média e difícil.',
 			'Tasks: a recompensa de experiência virou níveis. Fácil dá 2 níveis, média dá 5 e difícil dá 8, sempre a partir do seu nível atual.',
 			'Tasks: média a partir do level 200, difícil a partir do level 500, e no máximo 3 tasks entregues por dia.',
+			'Rotten Blood: corrigidos os monstros que nasciam parados e só atacavam quando o jogador se mexia.',
 		),
 	),
 	array(
