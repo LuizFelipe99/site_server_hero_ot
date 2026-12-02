@@ -2,6 +2,31 @@
 
 return array(
 	array(
+		'date' => '2026-12-02',
+		'title' => 'Launcher novo, com atualização automática',
+		'tag' => 'Launcher',
+		'items' => array(
+			'O launcher agora se atualiza sozinho: quando sair uma versão nova, ele baixa, reinicia e já abre atualizado.',
+			'Visual novo: ícone com o emblema do Noxum OT, ranking compacto com top 5 e card com a última atualização.',
+			'Botões de Site, Discord e Instagram no topo, e menu de configurações com Verificar arquivos e Abrir pasta do jogo.',
+			'Quem está com o launcher antigo precisa baixar o novo pelo site uma última vez.',
+		),
+	),
+	array(
+		'date' => '2026-12-01',
+		'title' => 'Portable Imbuing Shrine, Bakragore 20h e novidades no Helper',
+		'tag' => 'Atualização',
+		'items' => array(
+			'Portable Imbuing Shrine: abre a janela de imbuement de qualquer lugar, dentro ou fora de protection zone. Na Store por 500 coins e no Royal Pack.',
+			'Bakragore: cooldown reduzido de 68h para 20h e drop de 1 a 4 Gold Tokens.',
+			'King Zelos: todos que causaram dano ao boss recebem a outfit.',
+			'Helper: cura e ataque no mesmo ciclo, Auto Convert Dust, configurações por rota e novo waypoint "Lurar até".',
+			'Ranking e dados dos personagens no site atualizados a cada 5 minutos.',
+			'Server save automático todos os dias às 22h (horário de Brasília).',
+			'Pequenas mudanças e ajustes no mapa.',
+		),
+	),
+	array(
 		'date' => '2026-11-28',
 		'title' => 'Posturas no Helper, mais pó da forja e fim das travadas',
 		'tag' => 'Atualização',

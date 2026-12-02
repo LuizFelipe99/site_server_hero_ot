@@ -22,18 +22,50 @@ function summarize_news_text($news_text) {
 	return rtrim(mb_substr($plain_text, 0, LATEST_NEWS_SUMMARY_LENGTH, 'UTF-8')) . '…';
 }
 
-function load_latest_news_for_launcher() {
+function load_latest_news_post() {
 	$latest_news = mysql_select_single("SELECT `title`, `text`, `date` FROM `znote_news` ORDER BY `id` DESC LIMIT 1;");
 
 	if ($latest_news === false) {
-		return array('news' => null);
+		return null;
 	}
 
-	return array('news' => array(
+	return array(
 		'title' => strip_news_markup($latest_news['title']),
 		'summary' => summarize_news_text($latest_news['text']),
 		'date' => date('Y-m-d', (int) $latest_news['date'])
-	));
+	);
+}
+
+function load_latest_site_update() {
+	$site_updates = include $GLOBALS['filepath'] . 'engine/data/site_updates.php';
+
+	if (!is_array($site_updates) || empty($site_updates)) {
+		return null;
+	}
+
+	$latest_site_update = $site_updates[0];
+
+	return array(
+		'title' => $latest_site_update['title'],
+		'summary' => summarize_news_text(implode(' ', $latest_site_update['items'])),
+		'date' => $latest_site_update['date']
+	);
+}
+
+function pick_most_recent_entry($first_entry, $second_entry) {
+	if ($first_entry === null) {
+		return $second_entry;
+	}
+
+	if ($second_entry === null) {
+		return $first_entry;
+	}
+
+	return strcmp($first_entry['date'], $second_entry['date']) >= 0 ? $first_entry : $second_entry;
+}
+
+function load_latest_news_for_launcher() {
+	return array('news' => pick_most_recent_entry(load_latest_site_update(), load_latest_news_post()));
 }
 
 $response['data'] = loadCachedLauncherData('launcherLatestNews', LATEST_NEWS_CACHE_SECONDS, 'load_latest_news_for_launcher');
