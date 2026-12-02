@@ -16,6 +16,10 @@ return array(
 			'Tasks: a recompensa de experiência virou níveis. Fácil dá 2 níveis, média dá 5 e difícil dá 8, sempre a partir do seu nível atual.',
 			'Tasks: média a partir do level 200, difícil a partir do level 500, e no máximo 3 tasks entregues por dia.',
 			'Rotten Blood: corrigidos os monstros que nasciam parados e só atacavam quando o jogador se mexia.',
+			'Helper: paralisado, o helper para de andar e de seguir o alvo até a paralisia sair, para conseguir curar, atacar e tirar o paralyze.',
+			'Hotkeys: com o Auto-Switch ligado, o client escolhe o preset da sua vocação (Knight, Paladin, Sorcerer, Druid ou Monk) quando não houver um com o nome do personagem.',
+			'Client: janelas podem ser colocadas no topo da lateral esquerda ocupando as 2 colunas.',
+			'Client: barra de vida e mana do topo mais compacta e botões das janelas padronizados.',
 		),
 	),
 	array(
