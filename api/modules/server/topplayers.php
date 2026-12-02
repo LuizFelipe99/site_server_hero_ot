@@ -4,7 +4,7 @@ require_once '../../launcher_support.php';
 $response['version']['module'] = 1;
 
 const TOP_PLAYERS_CACHE_SECONDS = 60;
-const TOP_PLAYERS_LIMIT = 3;
+const TOP_PLAYERS_LIMIT = 5;
 
 function resolveIgnoredGroupId() {
 	$highscoreConfig = config('highscore');
