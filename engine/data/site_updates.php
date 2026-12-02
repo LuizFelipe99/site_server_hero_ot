@@ -3,7 +3,7 @@
 return array(
 	array(
 		'date' => '2026-12-02',
-		'title' => 'Launcher novo com atualização automática e ajustes na forja',
+		'title' => 'Launcher novo, tasks com recompensa em níveis e ajustes na forja',
 		'tag' => 'Atualização',
 		'items' => array(
 			'Launcher: agora se atualiza sozinho. Quando sair uma versão nova, ele baixa, reinicia e já abre atualizado.',
@@ -12,6 +12,9 @@ return array(
 			'Quem está com o launcher antigo precisa baixar o novo pelo site uma última vez.',
 			'Forja: limite máximo de dust aumentado de 225 para 1000.',
 			'Forja: menos monstros influenciados no mapa ao mesmo tempo, para equilibrar a entrada de dust.',
+			'Tasks: a lista agora tem só monstros com teleporte, separada em fácil, média e difícil.',
+			'Tasks: a recompensa de experiência virou níveis. Fácil dá 2 níveis, média dá 5 e difícil dá 8, sempre a partir do seu nível atual.',
+			'Tasks: média a partir do level 200, difícil a partir do level 500, e no máximo 3 tasks entregues por dia.',
 		),
 	),
 	array(
