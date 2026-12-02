@@ -3,13 +3,15 @@
 return array(
 	array(
 		'date' => '2026-12-02',
-		'title' => 'Launcher novo, com atualização automática',
-		'tag' => 'Launcher',
+		'title' => 'Launcher novo com atualização automática e ajustes na forja',
+		'tag' => 'Atualização',
 		'items' => array(
-			'O launcher agora se atualiza sozinho: quando sair uma versão nova, ele baixa, reinicia e já abre atualizado.',
-			'Visual novo: ícone com o emblema do Noxum OT, ranking compacto com top 5 e card com a última atualização.',
-			'Botões de Site, Discord e Instagram no topo, e menu de configurações com Verificar arquivos e Abrir pasta do jogo.',
+			'Launcher: agora se atualiza sozinho. Quando sair uma versão nova, ele baixa, reinicia e já abre atualizado.',
+			'Launcher: visual novo, com ícone do Noxum OT, ranking com top 5, últimas atualizações em destaque e aba Agenda com o calendário de eventos.',
+			'Launcher: botões de Site, Discord e Instagram, e menu de configurações com Verificar arquivos e Abrir pasta do jogo.',
 			'Quem está com o launcher antigo precisa baixar o novo pelo site uma última vez.',
+			'Forja: limite máximo de dust aumentado de 225 para 1000.',
+			'Forja: menos monstros influenciados no mapa ao mesmo tempo, para equilibrar a entrada de dust.',
 		),
 	),
 	array(
