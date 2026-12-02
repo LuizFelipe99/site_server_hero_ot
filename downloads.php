@@ -11,7 +11,7 @@ function find_downloads_launcher_package() {
 	foreach (DOWNLOADS_LAUNCHER_PACKAGE_PATHS as $package_path) {
 		if (is_file($package_path)) {
 			return array(
-				'path' => $package_path,
+				'path' => $package_path . '?v=' . filemtime($package_path),
 				'size' => filesize($package_path),
 				'is_zip' => strtolower(pathinfo($package_path, PATHINFO_EXTENSION)) === 'zip'
 			);
