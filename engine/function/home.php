@@ -113,10 +113,22 @@ function home_server_save_time_of_day() {
 	return array('hour' => (int) $timeMatch[1], 'minute' => (int) $timeMatch[2]);
 }
 
+function home_server_save_warning_minutes() {
+	$snapshot = home_server_snapshot();
+	$warnsBeforeSaving = !empty($snapshot['config']['globalServerSaveNotifyMessage']);
+
+	if (!$warnsBeforeSaving || !isset($snapshot['config']['globalServerSaveNotifyDuration'])) {
+		return 0;
+	}
+
+	return (int) $snapshot['config']['globalServerSaveNotifyDuration'];
+}
+
 function home_next_server_save() {
 	$serverSaveTime = home_server_save_time_of_day();
 	$gameServerNow = new DateTime('now', new DateTimeZone(HOME_GAME_SERVER_TIMEZONE));
 	$nextServerSave = (clone $gameServerNow)->setTime($serverSaveTime['hour'], $serverSaveTime['minute'], 0);
+	$nextServerSave->modify('+' . home_server_save_warning_minutes() . ' minutes');
 	if ($nextServerSave <= $gameServerNow) {
 		$nextServerSave->modify('+1 day');
 	}
