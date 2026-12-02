@@ -117,10 +117,21 @@ if($_SERVER['HTTP_USER_AGENT'] == "Mozilla/5.0" && $config['ServerEngine'] === '
 			break;
 
 		case 'boostedcreature':
-			// {"type":"boostedcreature"}
+			$boostedCreature = mysql_select_single("SELECT `boostname`, `raceid`, `looktype`, `lookhead`, `lookbody`, `looklegs`, `lookfeet`, `lookaddons` FROM `boosted_creature` LIMIT 1");
+			if ($boostedCreature === false || (int)$boostedCreature['raceid'] === 0) {
+				sendMessage(array('boostedcreature' => false));
+			}
 			sendMessage(array(
-				//'boostedcreature' => false,
-				'raceid' => 219
+				'creatureraceid' => (int)$boostedCreature['raceid'],
+				'creaturename' => $boostedCreature['boostname'],
+				'creatureoutfit' => array(
+					'type' => (int)$boostedCreature['looktype'],
+					'head' => (int)$boostedCreature['lookhead'],
+					'body' => (int)$boostedCreature['lookbody'],
+					'legs' => (int)$boostedCreature['looklegs'],
+					'feet' => (int)$boostedCreature['lookfeet'],
+					'addons' => (int)$boostedCreature['lookaddons']
+				)
 			));
 			break;
 
