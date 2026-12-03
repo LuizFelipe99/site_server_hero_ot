@@ -2,6 +2,18 @@
 
 return array(
 	array(
+		'date' => '2026-12-03',
+		'title' => 'Mochilas organizáveis, boostados na tela de login e launcher mais estável',
+		'tag' => 'Atualização',
+		'items' => array(
+			'Mochilas: com o Use Manual Sort Mode ligado, o item fica no slot onde você soltar. Soltar num slot vazio coloca o item no fim da mochila.',
+			'Tela de login: mostra a criatura e o boss boostados do dia.',
+			'Tela de login: saiu o texto OTClient Redemption e os painéis que não funcionavam.',
+			'Launcher: corrigido o erro de arquivo que chegava corrompido durante a atualização.',
+			'Sala de bosses: em desenvolvimento para receber mais bosses.',
+		),
+	),
+	array(
 		'date' => '2026-12-02',
 		'title' => 'Launcher novo, tasks com recompensa em níveis e ajustes na forja',
 		'tag' => 'Atualização',
