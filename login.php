@@ -117,22 +117,39 @@ if($_SERVER['HTTP_USER_AGENT'] == "Mozilla/5.0" && $config['ServerEngine'] === '
 			break;
 
 		case 'boostedcreature':
-			$boostedCreature = mysql_select_single("SELECT `boostname`, `raceid`, `looktype`, `lookhead`, `lookbody`, `looklegs`, `lookfeet`, `lookaddons` FROM `boosted_creature` LIMIT 1");
-			if ($boostedCreature === false || (int)$boostedCreature['raceid'] === 0) {
+			$outfitColumns = "`boostname`, `raceid`, `looktype`, `lookhead`, `lookbody`, `looklegs`, `lookfeet`, `lookaddons`";
+			$boostedCreature = mysql_select_single("SELECT $outfitColumns FROM `boosted_creature` LIMIT 1");
+			$boostedBoss = mysql_select_single("SELECT $outfitColumns FROM `boosted_boss` LIMIT 1");
+
+			$buildBoostedOutfit = function ($boostedRow) {
+				return array(
+					'type' => (int)$boostedRow['looktype'],
+					'head' => (int)$boostedRow['lookhead'],
+					'body' => (int)$boostedRow['lookbody'],
+					'legs' => (int)$boostedRow['looklegs'],
+					'feet' => (int)$boostedRow['lookfeet'],
+					'addons' => (int)$boostedRow['lookaddons']
+				);
+			};
+			$isBoostedRowValid = function ($boostedRow) {
+				return $boostedRow !== false && (int)$boostedRow['raceid'] !== 0;
+			};
+
+			$boostedResponse = array();
+			if ($isBoostedRowValid($boostedCreature)) {
+				$boostedResponse['creatureraceid'] = (int)$boostedCreature['raceid'];
+				$boostedResponse['creaturename'] = $boostedCreature['boostname'];
+				$boostedResponse['creatureoutfit'] = $buildBoostedOutfit($boostedCreature);
+			}
+			if ($isBoostedRowValid($boostedBoss)) {
+				$boostedResponse['bossraceid'] = (int)$boostedBoss['raceid'];
+				$boostedResponse['bossname'] = $boostedBoss['boostname'];
+				$boostedResponse['bossoutfit'] = $buildBoostedOutfit($boostedBoss);
+			}
+			if (empty($boostedResponse)) {
 				sendMessage(array('boostedcreature' => false));
 			}
-			sendMessage(array(
-				'creatureraceid' => (int)$boostedCreature['raceid'],
-				'creaturename' => $boostedCreature['boostname'],
-				'creatureoutfit' => array(
-					'type' => (int)$boostedCreature['looktype'],
-					'head' => (int)$boostedCreature['lookhead'],
-					'body' => (int)$boostedCreature['lookbody'],
-					'legs' => (int)$boostedCreature['looklegs'],
-					'feet' => (int)$boostedCreature['lookfeet'],
-					'addons' => (int)$boostedCreature['lookaddons']
-				)
-			));
+			sendMessage($boostedResponse);
 			break;
 
 		case 'news':
