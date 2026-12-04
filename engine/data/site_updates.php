@@ -2,6 +2,19 @@
 
 return array(
 	array(
+		'date' => '2026-12-04',
+		'title' => 'Tasks difíceis renovadas, com chance de bag',
+		'tag' => 'Atualização',
+		'items' => array(
+			'Tasks difíceis: agora contam todos os monstros da hunt, não só o monstro principal.',
+			'Tasks de Primal, Rotten Blood e Soul War agora pedem 3000 kills. As tasks de caverna (Blemished Spawn, Orewalker, Magma Crawler e Hideous Fungus) pedem 2000.',
+			'Tasks de Primal (Sulphider, Noxious Ripptor, Emerald Tortoise e Hulking Prehemoth): 1% de chance de ganhar uma primal bag ao entregar.',
+			'Tasks de Soul War (Bony Sea Devil, Many Faces, Cloak of Terror, Brachiodemon e Rotten Golem): 1% de chance de ganhar uma bag you desire ao entregar.',
+			'Nova task difícil: Brachiodemon.',
+			'Master Frazzlemaw voltou com a aparência certa.',
+		),
+	),
+	array(
 		'date' => '2026-12-03',
 		'title' => 'Mochilas organizáveis, boostados na tela de login e launcher mais estável',
 		'tag' => 'Atualização',
