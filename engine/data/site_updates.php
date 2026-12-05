@@ -2,6 +2,19 @@
 
 return array(
 	array(
+		'date' => '2026-12-05',
+		'title' => 'Build Elemental com busca de itens e entrega livre, Task Tracker mais detalhado',
+		'tag' => 'Atualização',
+		'items' => array(
+			'Build Elemental: agora dá para entregar itens em qualquer missão ainda não concluída, não só na atual. O ponto da missão continua sendo liberado em ordem: só ao chegar nela, com todos os itens entregues e o gold.',
+			'Build Elemental: missões bloqueadas mostram quantos itens você já entregou.',
+			'Build Elemental: nova busca de itens. Digite o nome do item ou do monstro para ver em qual missão o item entra, quem dropa e a chance de drop.',
+			'Build Elemental: a busca indica quais hunts têm teleporte. Os bosses saíram da lista de drops.',
+			'Task Tracker: cada task agora mostra as kills de cada monstro da hunt.',
+			'Task Tracker: texto de progresso centralizado na barra e cards sem encostar na barra de rolagem.',
+		),
+	),
+	array(
 		'date' => '2026-12-04',
 		'title' => 'Tasks difíceis renovadas, com chance de bag',
 		'tag' => 'Atualização',
