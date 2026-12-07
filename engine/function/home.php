@@ -9,6 +9,8 @@ const HOME_STATS_CACHE_SECONDS = 300;
 const HOME_UPDATES_ON_HOME = 2;
 const HOME_UPDATE_ITEMS_ON_HOME = 5;
 const HOME_NEWS_PREVIEW_LENGTH = 320;
+const HOME_TIMELINE_ENTRIES = 6;
+const HOME_TIMELINE_HIGHLIGHT_ITEMS = 3;
 
 function home_timezone() {
 	return new DateTimeZone(HOME_TIMEZONE);
@@ -247,4 +249,114 @@ function home_build_calendar_month() {
 function home_month_name($monthNumber) {
 	$monthNames = array(1 => 'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro');
 	return $monthNames[$monthNumber];
+}
+
+function home_list_showcase_slides() {
+	return array(
+		array(
+			'key' => 'arena',
+			'tab' => 'Arena de Bosses',
+			'eyebrow' => 'Exclusivo do Noxum',
+			'title' => 'Arena de Bosses',
+			'text' => '84 bosses em 48 arenas. Escolha os bosses em cards, encare duplas de 5 em 5 minutos e fuja das explosões no chão.',
+			'highlights' => array('84 bosses', '48 arenas', 'Presets premium'),
+			'link' => 'novidades.php#update-2026-12-06',
+			'linkLabel' => 'Ver como funciona',
+		),
+		array(
+			'key' => 'elemental',
+			'tab' => 'Build Elemental',
+			'eyebrow' => 'Progressão',
+			'title' => 'Build Elemental',
+			'text' => 'Entregue itens em missões, ganhe pontos e distribua entre os elementos para aumentar o seu dano.',
+			'highlights' => array('7 elementos', '50 missões', 'Busca de itens'),
+			'link' => 'mechanics.php#elemental',
+			'linkLabel' => 'Ver missões',
+		),
+		array(
+			'key' => 'gembag',
+			'tab' => 'Gem Bag',
+			'eyebrow' => 'Equipamento extra',
+			'title' => 'Gem Bag',
+			'text' => 'Encaixe gemas de vida, mana, crítico, velocidade de ataque, esquiva e transcendência além do equipamento.',
+			'highlights' => array('8 atributos', 'Bag própria', 'Drop dos bosses'),
+			'link' => 'mechanics.php#gemas',
+			'linkLabel' => 'Ver gemas',
+		),
+		array(
+			'key' => 'battlepass',
+			'tab' => 'Battle Pass',
+			'eyebrow' => 'Temporadas',
+			'title' => 'Battle Pass',
+			'text' => 'Uma missão por dia, recompensa garantida. Com o PRO, cada dia rende uma recompensa a mais.',
+			'highlights' => array('15 dias', 'Trilha free e PRO', 'Prêmio final'),
+			'link' => 'mechanics.php#battlepass',
+			'linkLabel' => 'Ver recompensas',
+		),
+		array(
+			'key' => 'tasks',
+			'tab' => 'Tasks',
+			'eyebrow' => 'Caçadas',
+			'title' => 'Tasks com tracker',
+			'text' => 'Tasks fáceis, médias e difíceis que dão níveis, com tracker na tela e chance de bag nas hunts mais pesadas.',
+			'highlights' => array('Até 8 níveis', 'Tracker ao vivo', 'Chance de bag'),
+			'link' => 'downloads.php',
+			'linkLabel' => 'Começar a jogar',
+		),
+		array(
+			'key' => 'helper',
+			'tab' => 'Helper',
+			'eyebrow' => 'Dentro do client',
+			'title' => 'Helper próprio',
+			'text' => 'Cura, alvo, shooter, cavebot e posturas direto no client, sem programa externo.',
+			'highlights' => array('Cura e alvo', 'Cavebot', 'Sem bot externo'),
+			'link' => 'downloads.php',
+			'linkLabel' => 'Baixar o client',
+		),
+	);
+}
+
+function home_site_update_anchor($isoDate) {
+	return 'update-' . preg_replace('/[^0-9-]/', '', $isoDate);
+}
+
+function home_build_timeline() {
+	$timelineEntries = array();
+
+	foreach (home_load_site_updates() as $siteUpdate) {
+		$timelineEntries[] = array(
+			'date' => $siteUpdate['date'],
+			'tag' => $siteUpdate['tag'],
+			'title' => $siteUpdate['title'],
+			'link' => 'novidades.php#' . home_site_update_anchor($siteUpdate['date']),
+			'items' => array_slice($siteUpdate['items'], 0, HOME_TIMELINE_HIGHLIGHT_ITEMS),
+			'hiddenItemCount' => max(0, count($siteUpdate['items']) - HOME_TIMELINE_HIGHLIGHT_ITEMS),
+		);
+	}
+
+	foreach (home_load_latest_news() as $newsPost) {
+		$timelineEntries[] = array(
+			'date' => (new DateTime('@' . (int) $newsPost['date']))->setTimezone(home_timezone())->format('Y-m-d'),
+			'tag' => 'Notícia',
+			'title' => home_strip_news_markup($newsPost['title']),
+			'link' => 'index.php?view=' . (int) $newsPost['id'],
+			'items' => array(home_preview_news_text($newsPost['text'])),
+			'hiddenItemCount' => 0,
+		);
+	}
+
+	usort($timelineEntries, function ($firstEntry, $secondEntry) {
+		return strcmp($secondEntry['date'], $firstEntry['date']);
+	});
+
+	return array_slice($timelineEntries, 0, HOME_TIMELINE_ENTRIES);
+}
+
+function home_format_timeline_day($isoDate) {
+	$date = DateTime::createFromFormat('!Y-m-d', $isoDate, home_timezone());
+	if (!$date) {
+		return array('day' => $isoDate, 'month' => '');
+	}
+	$monthAbbreviations = array(1 => 'jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez');
+	return array('day' => $date->format('d'), 'month' => $monthAbbreviations[(int) $date->format('n')]);
 }

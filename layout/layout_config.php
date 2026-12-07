@@ -1,5 +1,7 @@
 <?php
 	$layout_server_name = "Noxum OT";
+	$layout_server_wordmark = "Noxum";
+	$layout_server_wordmark_suffix = "OT";
 	$layout_discord_url = "https://discord.gg/bMuhhHqX2";
 
 	if (!function_exists('render_discord_icon')) {

@@ -34,7 +34,7 @@ $all_site_updates = home_load_site_updates();
 			<h2><i class="fa fa-wrench"></i> Atualizações</h2>
 		</div>
 		<?php foreach ($all_site_updates as $update_index => $site_update): ?>
-			<article class="home-update<?php if ($update_index === 0) echo ' is-latest'; ?>">
+			<article id="<?php echo home_site_update_anchor($site_update['date']); ?>" class="home-update<?php if ($update_index === 0) echo ' is-latest'; ?>">
 				<header>
 					<span class="home-update-tag"><?php echo htmlspecialchars($site_update['tag']); ?></span>
 					<time><?php echo home_format_update_date($site_update['date']); ?></time>

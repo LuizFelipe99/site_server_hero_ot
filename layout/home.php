@@ -2,24 +2,44 @@
 	$home_rates = home_describe_rates();
 	$home_next_server_save = home_next_server_save();
 	$home_character_count = home_count_characters();
-	$home_latest_news = array_slice(home_load_latest_news(), 0, 2);
-	$home_updates = array_slice(home_load_site_updates(), 0, HOME_UPDATES_ON_HOME);
+	$home_showcase_slides = home_list_showcase_slides();
+	$home_timeline = home_build_timeline();
 	$home_calendar = home_build_calendar_month();
 	$home_active_events = list_active_server_events();
 	$home_latest_deaths = home_list_latest_deaths();
 	$home_newest_characters = home_list_newest_characters();
 	$home_week_day_labels = array('Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb');
-
-	$home_features = array(
-		array('icon' => 'magic', 'title' => 'Helper próprio', 'text' => 'Cura, shooter, alvo, cavebot e posturas dentro do client. Sem bot externo.'),
-		array('icon' => 'diamond', 'title' => 'Gem Bag', 'text' => 'Encaixe gemas com crítico, velocidade de ataque, vida, mana e skills, além do equipamento.'),
-		array('icon' => 'fire', 'title' => 'Elemental Build', 'text' => 'Complete missões e distribua pontos por elemento para aumentar o seu dano.'),
-		array('icon' => 'shield', 'title' => 'Sala de Bosses', 'text' => 'Bosses em luta direta, sem mecânicas de arena para atrapalhar.'),
-		array('icon' => 'trophy', 'title' => 'Battle Pass', 'text' => 'Temporadas com recompensas para quem joga todo dia.'),
-		array('icon' => 'list-alt', 'title' => 'Tasks', 'text' => 'Tasks de caça com recompensas que acompanham o nível dos monstros.'),
-	);
 ?>
 <section class="home">
+	<div class="showcase" data-showcase data-showcase-interval="7000">
+		<div class="showcase-viewport">
+			<?php foreach ($home_showcase_slides as $home_slide_index => $home_slide): ?>
+				<article class="showcase-slide<?php if ($home_slide_index === 0) echo ' is-active'; ?>" data-showcase-slide id="showcase-<?php echo $home_slide['key']; ?>" role="tabpanel" aria-hidden="<?php echo $home_slide_index === 0 ? 'false' : 'true'; ?>">
+					<img class="showcase-art" src="layout/img/slides/<?php echo $home_slide['key']; ?>.webp?v=1" alt="" width="1280" height="520"<?php if ($home_slide_index > 0) echo ' loading="lazy"'; ?>>
+					<div class="showcase-copy">
+						<span class="showcase-eyebrow"><?php echo $home_slide['eyebrow']; ?></span>
+						<h2 class="showcase-title"><?php echo $home_slide['title']; ?></h2>
+						<p class="showcase-text"><?php echo $home_slide['text']; ?></p>
+						<ul class="showcase-highlights">
+							<?php foreach ($home_slide['highlights'] as $home_slide_highlight): ?>
+								<li><?php echo $home_slide_highlight; ?></li>
+							<?php endforeach; ?>
+						</ul>
+						<a class="showcase-link" href="<?php echo $home_slide['link']; ?>"><?php echo $home_slide['linkLabel']; ?> <i class="fa fa-angle-right"></i></a>
+					</div>
+				</article>
+			<?php endforeach; ?>
+			<button type="button" class="showcase-arrow showcase-arrow-previous" data-showcase-previous aria-label="Anterior"><i class="fa fa-angle-left"></i></button>
+			<button type="button" class="showcase-arrow showcase-arrow-next" data-showcase-next aria-label="Próximo"><i class="fa fa-angle-right"></i></button>
+			<span class="showcase-progress" data-showcase-progress></span>
+		</div>
+		<div class="showcase-tabs" role="tablist">
+			<?php foreach ($home_showcase_slides as $home_slide_index => $home_slide): ?>
+				<button type="button" class="showcase-tab<?php if ($home_slide_index === 0) echo ' is-active'; ?>" data-showcase-tab="<?php echo $home_slide_index; ?>" role="tab" aria-controls="showcase-<?php echo $home_slide['key']; ?>" aria-selected="<?php echo $home_slide_index === 0 ? 'true' : 'false'; ?>"><?php echo $home_slide['tab']; ?></button>
+			<?php endforeach; ?>
+		</div>
+	</div>
+
 	<div class="home-stats">
 		<div class="home-stat">
 			<span class="home-stat-value"><span class="status-dot"></span><?php echo (int) $players_online_count; ?></span>
@@ -41,48 +61,40 @@
 				<span class="home-stat-label">Loot</span>
 			</div>
 		<?php endif; ?>
-		<div class="home-stat">
-			<span class="home-stat-value"><?php echo $home_next_server_save->format('H:i'); ?></span>
-			<span class="home-stat-label">Server save <?php echo home_describe_time_until($home_next_server_save); ?></span>
-		</div>
 	</div>
 
 	<div class="home-section">
 		<div class="home-section-header">
-			<h2><i class="fa fa-bullhorn"></i> Novidades</h2>
+			<h2><i class="fa fa-history"></i> Últimas atualizações</h2>
 			<a class="home-section-link" href="novidades.php">Ver todas <i class="fa fa-angle-right"></i></a>
 		</div>
 
-		<?php foreach ($home_latest_news as $home_news_post): ?>
-			<article class="home-update home-update-news">
-				<header>
-					<span class="home-update-tag">Notícia</span>
-					<time><?php echo getClock($home_news_post['date'], true); ?></time>
-				</header>
-				<h3><a href="index.php?view=<?php echo (int) $home_news_post['id']; ?>"><?php echo htmlspecialchars(home_strip_news_markup($home_news_post['title'])); ?></a></h3>
-				<p><?php echo htmlspecialchars(home_preview_news_text($home_news_post['text'])); ?></p>
-				<a class="home-update-more" href="index.php?view=<?php echo (int) $home_news_post['id']; ?>">Ler mais <i class="fa fa-angle-right"></i></a>
-			</article>
-		<?php endforeach; ?>
-
-		<?php foreach ($home_updates as $home_update_index => $home_update): ?>
-			<article class="home-update<?php if ($home_update_index === 0) echo ' is-latest'; ?>">
-				<header>
-					<span class="home-update-tag"><?php echo htmlspecialchars($home_update['tag']); ?></span>
-					<time><?php echo home_format_update_date($home_update['date']); ?></time>
-				</header>
-				<h3><?php echo htmlspecialchars($home_update['title']); ?></h3>
-				<ul>
-					<?php foreach (array_slice($home_update['items'], 0, HOME_UPDATE_ITEMS_ON_HOME) as $home_update_item): ?>
-						<li><?php echo htmlspecialchars($home_update_item); ?></li>
-					<?php endforeach; ?>
-				</ul>
-				<?php $home_hidden_item_count = count($home_update['items']) - HOME_UPDATE_ITEMS_ON_HOME; ?>
-				<?php if ($home_hidden_item_count > 0): ?>
-					<a class="home-update-more" href="novidades.php">+<?php echo $home_hidden_item_count; ?> <?php echo $home_hidden_item_count === 1 ? 'mudança' : 'mudanças'; ?> <i class="fa fa-angle-right"></i></a>
-				<?php endif; ?>
-			</article>
-		<?php endforeach; ?>
+		<ol class="timeline">
+			<?php foreach ($home_timeline as $home_timeline_index => $home_timeline_entry): ?>
+				<?php $home_timeline_day = home_format_timeline_day($home_timeline_entry['date']); ?>
+				<li class="timeline-entry<?php if ($home_timeline_index === 0) echo ' is-latest'; ?>">
+					<time class="timeline-date" datetime="<?php echo htmlspecialchars($home_timeline_entry['date']); ?>">
+						<span class="timeline-day"><?php echo $home_timeline_day['day']; ?></span>
+						<span class="timeline-month"><?php echo $home_timeline_day['month']; ?></span>
+					</time>
+					<span class="timeline-marker" aria-hidden="true"></span>
+					<div class="timeline-body">
+						<span class="timeline-tag"><?php echo htmlspecialchars($home_timeline_entry['tag']); ?></span>
+						<h3 class="timeline-title"><a href="<?php echo htmlspecialchars($home_timeline_entry['link']); ?>"><?php echo htmlspecialchars($home_timeline_entry['title']); ?></a></h3>
+						<?php if ($home_timeline_index === 0): ?>
+							<ul class="timeline-items">
+								<?php foreach ($home_timeline_entry['items'] as $home_timeline_item): ?>
+									<li><?php echo htmlspecialchars($home_timeline_item); ?></li>
+								<?php endforeach; ?>
+							</ul>
+							<?php if ($home_timeline_entry['hiddenItemCount'] > 0): ?>
+								<a class="home-update-more" href="<?php echo htmlspecialchars($home_timeline_entry['link']); ?>">+<?php echo $home_timeline_entry['hiddenItemCount']; ?> <?php echo $home_timeline_entry['hiddenItemCount'] === 1 ? 'mudança' : 'mudanças'; ?> <i class="fa fa-angle-right"></i></a>
+							<?php endif; ?>
+						<?php endif; ?>
+					</div>
+				</li>
+			<?php endforeach; ?>
+		</ol>
 	</div>
 
 	<div class="home-section">
@@ -193,19 +205,5 @@
 		</div>
 	</div>
 
-	<div class="home-section">
-		<div class="home-section-header">
-			<h2><i class="fa fa-compass"></i> O que te espera no Noxum</h2>
-			<a class="home-section-link" href="serverinfo.php">Rates e stages <i class="fa fa-angle-right"></i></a>
-		</div>
-		<div class="home-features">
-			<?php foreach ($home_features as $home_feature): ?>
-				<div class="home-feature">
-					<i class="fa fa-<?php echo $home_feature['icon']; ?>"></i>
-					<h3><?php echo $home_feature['title']; ?></h3>
-					<p><?php echo $home_feature['text']; ?></p>
-				</div>
-			<?php endforeach; ?>
-		</div>
-	</div>
 </section>
+<script src="layout/js/home.js?v=1" defer></script>
