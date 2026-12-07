@@ -6,7 +6,7 @@
 			<a href="downloads.php"><i class="fa fa-download"></i> Baixar client</a>
 		</div>
 		<div class="topbar-status">
-			<span class="topbar-online"><span class="status-dot"></span><?php echo (int) $players_online_count; ?> online</span>
+			<a class="topbar-online" href="onlinelist.php" title="Ver quem está online"><span class="status-dot"></span><?php echo (int) $players_online_count; ?> online</a>
 			<span class="topbar-save"><i class="fa fa-refresh"></i> Server save <?php echo home_next_server_save()->format('H:i'); ?></span>
 		</div>
 	</div>

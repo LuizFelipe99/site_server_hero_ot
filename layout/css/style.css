@@ -2452,6 +2452,7 @@ ul.linkbuttons li:last-child:nth-child(odd) { grid-column: span 2; }
 .topbar-links a:hover .fa, .topbar-links a:hover .discord-icon { color: var(--color-gold); }
 .topbar-status { color: var(--color-text-faint); }
 .topbar-online { display: inline-flex; align-items: center; gap: 7px; color: var(--color-text-muted); }
+.topbar-online:hover { color: var(--color-gold-light); }
 .topbar-save .fa { margin-right: 4px; color: var(--color-gold-dark); }
 
 .footer-social { display: flex; gap: 10px; }
