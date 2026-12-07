@@ -2,6 +2,28 @@
 
 return array(
 	array(
+		'date' => '2026-12-06',
+		'title' => 'Nova Arena de Bosses: 84 bosses, 48 arenas e presets premium',
+		'tag' => 'Lançamento',
+		'items' => array(
+			'Arena de Bosses: três alavancas (Fácil, Médio e Difícil), com 28 bosses cada. São os 84 bosses da boss room, agora num lugar só.',
+			'Para entrar, quem puxa a alavanca fica no tile colado nela. Vão para a arena os players parados nos 5 tiles da fila, até 5 por grupo.',
+			'Ao puxar a alavanca, abre uma janela com os bosses em cards, com busca por nome e a opção de mostrar só os bosses disponíveis.',
+			'Os bosses nascem de 2 em 2. Cada dupla tem 5 minutos: se o tempo acabar, os bosses restantes somem e a próxima dupla chega.',
+			'O cooldown de cada boss só começa quando ele aparece na arena. Os bosses que você escolheu e não chegaram a nascer ficam livres.',
+			'Free: até 6 bosses por rodada, em ordem aleatória.',
+			'Premium: até 28 bosses por rodada, a sala inteira, na ordem que você escolher.',
+			'Premium: 3 presets de bosses por alavanca. Monte, por exemplo, uma lista só de bosses de fogo e carregue com um clique.',
+			'Antes de começar, uma janela de confirmação mostra todas as regras da rodada.',
+			'Depois da última dupla, você sai da arena em 5 segundos. O loot vai direto para o baú de recompensas.',
+			'São 48 arenas, então vários grupos podem jogar ao mesmo tempo.',
+			'A janela da arena está em português e inglês, com o mesmo seletor de idioma do helper.',
+			'Todos os 84 bosses agora dropam boss token e attribute gem bag.',
+			'Bosses sem mecânica: The Blazing Rose, The Lily of Night, The Diamond Blossom, Mazzinor, Alptramun, Plagueroot, Anomaly, Eradicator, Outburst, Rupture e Arbaziloth agora são só trocação, sem imunidade, cura ou transformação.',
+			'Task Tracker: tasks concluídas mostram só "Complete", sem quebrar o texto.',
+		),
+	),
+	array(
 		'date' => '2026-12-05',
 		'title' => 'Build Elemental com busca de itens e entrega livre, Task Tracker mais detalhado',
 		'tag' => 'Atualização',
