@@ -25,7 +25,6 @@
 						<ul>
 							<li><a href="novidades.php">Novidades</a> </li>
 							<li><a href="events.php">Eventos</a> </li>
-							<li><a href="changelog.php">Changelog</a> </li>
 						</ul>
 					</li>
 					<li><a id="accountLink" href="myaccount.php"><i class="fa fa-user-circle"></i> Conta</a>
@@ -54,7 +53,6 @@
 								<li><a href="items.php">Itens</a> </li>
 							<?php endif; ?>
 							<li><a href="serverinfo.php">Informações do servidor</a> </li>
-							<li><a href="spells.php">Magias</a> </li>
 							<li><a href="mechanics.php">Mecânicas</a> </li>
 						</ul>
 					</li>

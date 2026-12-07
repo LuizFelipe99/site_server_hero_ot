@@ -1,6 +1,5 @@
 <?php require_once 'engine/init.php'; include 'layout/overall/header.php'; ?>
 
-<h1>Who is online?</h1>
 <?php
 
 // Returns a list of players online
@@ -35,16 +34,19 @@ if ($cache->hasExpired()) {
 }
 // End cache
 
+$online_player_count = is_array($array) ? count($array) : 0;
+echo render_page_header('fa-users', 'Comunidade', 'Quem está online', $online_player_count === 1 ? '1 jogador online agora' : $online_player_count . ' jogadores online agora');
+
 if (!empty($array) && $array !== false) {
 	?>
 
-	<table id="onlinelistTable" class="table table-striped table-hover">
+	<table id="onlinelistTable" class="page-table">
 		<tr class="yellow">
 			<?php if ($loadOutfits) echo "<th>Outfit</th>"; ?>
-			<th>Name:</th>
-			<th>Guild:</th>
-			<th>Level:</th>
-			<th>Vocation:</th>
+			<th>Nome</th>
+			<th>Guild</th>
+			<th>Level</th>
+			<th>Vocação</th>
 		</tr>
 		<?php
 		foreach ($array as $value) {
@@ -68,7 +70,7 @@ if (!empty($array) && $array !== false) {
 
 	<?php
 } else {
-	echo 'Nobody is online.';
+	echo '<p class="page-empty">Ninguém online no momento.</p>';
 }
 ?>
 <?php include 'layout/overall/footer.php'; ?>

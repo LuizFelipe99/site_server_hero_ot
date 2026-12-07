@@ -1,4 +1,9 @@
-<?php require_once 'engine/init.php'; include 'layout/overall/header.php';
+<?php require_once 'engine/init.php';
+if (user_logged_in() !== true || !is_admin($user_data)) {
+	header('Location: novidades.php', true, 301);
+	exit();
+}
+include 'layout/overall/header.php';
 $updateCache = false;
 if (user_logged_in()) {
 	if (is_admin($user_data)) {

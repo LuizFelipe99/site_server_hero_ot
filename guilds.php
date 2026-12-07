@@ -48,7 +48,7 @@ if (user_logged_in() === true) {
 }
 
 if (empty($_GET['name'])) {
-// Display the guild list
+echo render_page_header('fa-shield', 'Comunidade', 'Guilds', 'Todas as guilds do Noxum. Entre na sua conta para criar a sua.');
 
 //data_dump($guild, false, "guild data");
 
@@ -57,11 +57,11 @@ $guilds = guild_list($config['ServerEngine']);
 if (isset($guilds) && !empty($guilds) && $guilds !== false) {
 	//data_dump($guilds, false, "Guilds");
 ?>
-<table id="guildsTable" class="table table-striped table-hover">
+<table id="guildsTable" class="page-table">
 	<tr class="yellow">
 		<th>Logo</th>
-		<th>Description</th>
-		<th>Guild data</th>
+		<th>Descrição</th>
+		<th>Dados da guild</th>
 		<!-- <th>Founded:</th> -->
 	</tr>
 		<?php
@@ -78,9 +78,9 @@ if (isset($guilds) && !empty($guilds) && $guilds !== false) {
 						<?php if (strlen($guild['motd']) > 0) echo '<br>'.$guild['motd']; ?>
 					</td>
 					<td>
-						<?php echo "Total members: ".$guild['level']['players']; ?>
-						<br><?php echo "Average level: ".$guild['level']['avg'].""; ?>
-						<br><?php echo "Guild level: ".$guild['level']['total']; ?>
+						<?php echo "Membros: ".$guild['level']['players']; ?>
+						<br><?php echo "Level médio: ".$guild['level']['avg'].""; ?>
+						<br><?php echo "Level total: ".$guild['level']['total']; ?>
 					</td>
 				</tr>
 				<?php
@@ -89,7 +89,7 @@ if (isset($guilds) && !empty($guilds) && $guilds !== false) {
 		}
 		?>
 </table>
-<?php } else echo '<p>Guild list is empty.</p>';?>
+<?php } else echo '<p class="page-empty">Nenhuma guild criada ainda.</p>';?>
 <!-- user stuff -->
 <?php
 if (user_logged_in() === true) {
@@ -130,12 +130,12 @@ if (user_logged_in() === true) {
 									$guilds = guild_list($config['ServerEngine']);
 									header('Location: success.php');
 									exit();
-									} else echo 'A guild with that name already exist.';
-								} else echo 'Guild name is to long. It can has to be 30 or less characters long.';
-							} else echo 'Guild name may only contain a-z, A-Z and spaces.';
-						} else echo 'You are already in a guild.';
-					} else echo 'You need a premium account to create a guild.';
-				} else echo 'Your character must be offline to create a guild.';
+									} else echo 'Já existe uma guild com esse nome.';
+								} else echo 'O nome da guild pode ter no máximo 30 caracteres.';
+							} else echo 'O nome da guild só pode ter letras e espaços.';
+						} else echo 'Você já está em uma guild.';
+					} else echo 'É preciso ter conta premium para criar uma guild.';
+				} else echo 'O personagem precisa estar offline para criar uma guild.';
 			} else echo $name .' is level '. $char_data['level'] .'. But you need level '. $config['create_guild_level'] .'+ to create your own guild!';
 		}
 	}
@@ -147,7 +147,7 @@ if (user_logged_in() === true) {
 	<form action="" method="post">
 		<ul>
 			<li>
-				Create Guild:<br>
+				Criar guild:<br>
 				<select name="selected_char">
 				<?php
 				for ($i = 0; $i < $char_count; $i++) {
@@ -155,15 +155,15 @@ if (user_logged_in() === true) {
 				}
 				?>
 				</select>
-				<input type="text" name="guild_name">
+				<input type="text" name="guild_name" placeholder="Nome da guild">
 
-				<input type="submit" value="Create Guild">
+				<input type="submit" value="Criar guild">
 			</li>
 		</ul>
 	</form>
 
 	<?php
-} else echo 'You need to be logged in to create guilds.';
+} else echo '<p class="page-empty">Entre na sua conta para criar uma guild.</p>';
 ?>
 <!-- end user-->
 
@@ -223,17 +223,17 @@ if (user_logged_in() === true) {
 	</div>
 	<?php endif; ?>
 	<div id="guildDescription">
-		<h1>Guild: <?php echo sanitize($_GET['name']); ?></h1>
+		<h1><?php echo sanitize($_GET['name']); ?></h1>
 		<p><?php echo $guild['motd']; ?></p>
 	</div>
 </div>
 <table id="guildViewTable" class="table table-striped">
 	<tr class="yellow">
-		<th>Rank:</th>
-		<th>Name:</th>
-		<th>Level:</th>
-		<th>Vocation:</th>
-		<th>Status:</th>
+		<th>Cargo</th>
+		<th>Nome</th>
+		<th>Level</th>
+		<th>Vocação</th>
+		<th>Status</th>
 	</tr>
 		<?php
 		if ($config['ServerEngine'] == 'TFS_10') {
@@ -264,21 +264,21 @@ if (user_logged_in() === true) {
 			echo '</td>';
 			echo '<td>'. $player['level'] .'</td>';
 			echo '<td>'. $config['vocations'][$player['vocation']]['name'] .'</td>';
-			if ($chardata['online'] == 1) echo '<td> <b><font color="green"> Online </font></b></td>';
-			else echo '<td> Offline </td>';
+			if ($chardata['online'] == 1) echo '<td><span class="status_online">Online</span></td>';
+			else echo '<td><span class="status_offline">Offline</span></td>';
 			echo '</tr>';
 		}
 		?>
 </table>
 
 <?php if ($inv_count > 0) { ?>
-<h3>Invited characters</h3>
+<h3>Personagens convidados</h3>
 <table>
 	<tr class="yellow">
-		<td>Name:</td>
+		<td>Nome</td>
         <?php
         if ($highest_access == 2 || $highest_access == 3) {
-            echo '<td>Remove:</td>';
+            echo '<td>Remover</td>';
         }
         // Shuffle through visitor characters
         $exist = false;
@@ -291,7 +291,7 @@ if (user_logged_in() === true) {
                 }
             }
         }
-        if ($exist) echo '<td>Join Guild:</td><td>Reject Invitation:</td>';
+        if ($exist) echo '<td>Entrar</td><td>Recusar</td>';
         ?>
 	</tr>
 		<?php
@@ -304,7 +304,7 @@ if (user_logged_in() === true) {
 			?> <form action="" method="post"> <?php
 				echo '<td>';
 				echo '<input type="hidden" name="uninvite" value="' . $inv['player_id'] . '" />';
-				echo '<input type="submit" value="Remove Invitation">';
+				echo '<input type="submit" value="Cancelar convite">';
 				echo '</td>';
 			?> </form> <?php
 			}
@@ -314,7 +314,7 @@ if (user_logged_in() === true) {
 					if ($charactersId[$i] == $inv['player_id']) {
 						echo '<td>';
 						echo '<input type="hidden" name="joinguild" value="' . $inv['player_id'] . '" />';
-						echo '<input type="submit" value="Join Guild">';
+						echo '<input type="submit" value="Entrar na guild">';
 						echo '</td>';
 						$bool = true;
 					}
@@ -330,7 +330,7 @@ if (user_logged_in() === true) {
 					if ($charactersId[$i] == $inv['player_id']) {
 						echo '<td>';
 						echo '<input type="hidden" name="uninvite" value="' . $inv['player_id'] . '" />';
-						echo '<input type="submit" value="Reject Invitation">';
+						echo '<input type="submit" value="Recusar convite">';
 						echo '</td>';
 						$bool = true;
 					}
@@ -367,7 +367,7 @@ if (user_logged_in() === true) {
 		$join_account = (int)user_character_account_id(user_character_name($joining_player_id));
 
 		if ($join_account !== $session_user_id) {
-			echo '<font color="red" size="4">Join guild request sent from wrong account.</font>';
+			echo '<font color="red" size="4">Esse pedido não veio da conta dona do personagem.</font>';
 			include 'layout/overall/footer.php';
 			exit();
 		}
@@ -382,13 +382,13 @@ if (user_logged_in() === true) {
 						if (guild_player_join($joining_player_id, (int)$gid)) {
 							header('Location: guilds.php?name='. $_GET['name']);
 							exit();
-						} else echo '<font color="red" size="4">Failed to find guild position representing member.</font>';
+						} else echo '<font color="red" size="4">Não foi possível encontrar o cargo de membro da guild.</font>';
 					} else {
 						$already_guild = get_player_guild_data($joining_player_id);
 						$already_guild_name = get_guild_name($already_guild['guild_id']);
 						echo "<font color='red' size='4'>You are already <strong>{$already_guild['rank_name']}</strong> of another guild: <strong><a href='guilds.php?name={$already_guild_name}'>{$already_guild_name}</a></strong>.<br>You need to leave that guild first before you can join another one.</font>";
 					}
-				} else echo '<font color="red" size="4">Character must be offline before joining guild.</font>';
+				} else echo '<font color="red" size="4">O personagem precisa estar offline para entrar na guild.</font>';
 			}
 		}
 	}
@@ -399,7 +399,7 @@ if (user_logged_in() === true) {
 
 		$leave_account = (int)user_character_account_id($name);
 		if ($leave_account !== $session_user_id) {
-			echo '<font color="red" size="4">Leave guild request sent from wrong account.</font>';
+			echo '<font color="red" size="4">Esse pedido não veio da conta dona do personagem.</font>';
 			include 'layout/overall/footer.php';
 			exit();
 		}
@@ -412,7 +412,7 @@ if (user_logged_in() === true) {
 			else guild_player_leave_10($cidd);
 			header('Location: guilds.php?name='. $_GET['name']);
 			exit();
-		} else echo '<font color="red" size="4">Character must be offline first!</font>';
+		} else echo '<font color="red" size="4">O personagem precisa estar offline.</font>';
 	}
 
 if ($highest_access >= 2) {
@@ -434,10 +434,10 @@ if ($highest_access >= 2) {
 						else update_player_guildnick_10($p_cid, $p_nick);
 						header('Location: guilds.php?name='. $_GET['name']);
 						exit();
-					} else echo '<font color="red" size="4">Character not offline.</font>';
+					} else echo '<font color="red" size="4">O personagem precisa estar offline.</font>';
 				}
-			} else echo '<font color="red" size="4">Character guild nick may only contain a-z, A-Z and spaces.</font>';
-		} else echo '<font color="red" size="4">Change guild nickname feature has been disabled.</font>';
+			} else echo '<font color="red" size="4">O apelido só pode ter letras e espaços.</font>';
+		} else echo '<font color="red" size="4">A troca de apelido está desativada.</font>';
 	}
 
 	// Promote character to guild position
@@ -456,7 +456,7 @@ if ($highest_access >= 2) {
 				else update_player_guild_position_10($p_cid, $p_rid);
 				header('Location: guilds.php?name='. $_GET['name']);
 				exit();
-			} else echo '<font color="red" size="4">Character not offline.</font>';
+			} else echo '<font color="red" size="4">O personagem precisa estar offline.</font>';
 
 		}
 	}
@@ -489,10 +489,10 @@ if ($highest_access >= 2) {
 					guild_invite_player($charid, $gid);
 					header('Location: guilds.php?name='. $_GET['name']);
 					exit();
-				} else echo '<font color="red" size="4">That character is already invited(or a member) on this guild.</font>';
-			} else echo '<font color="red" size="4">That character is already in a guild.</font>';
+				} else echo '<font color="red" size="4">Esse personagem já foi convidado ou já é membro desta guild.</font>';
+			} else echo '<font color="red" size="4">Esse personagem já está em uma guild.</font>';
 
-		} else echo '<font color="red" size="4">That character name does not exist.</font>';
+		} else echo '<font color="red" size="4">Não existe personagem com esse nome.</font>';
 	}
 	// Guild Message (motd)
 	if (!empty($_POST['motd'])) {
@@ -528,7 +528,7 @@ if ($highest_access >= 2) {
 			guild_delete($gidd);
 			header('Location: success.php');
 			exit();
-		} else echo '<font color="red" size="4">All members must be offline to disband the guild.</font>';
+		} else echo '<font color="red" size="4">Todos os membros precisam estar offline para desfazer a guild.</font>';
 	}
 
 	if (!empty($_POST['new_leader'])) {
@@ -549,8 +549,8 @@ if ($highest_access >= 2) {
 			if (guild_change_leader($new_leader, $old_leader)) {
 				header('Location: guilds.php?name='. $_GET['name']);
 				exit();
-			} else echo '<font color="red" size="4">Something went wrong when attempting to change leadership.</font>';
-		} else echo '<font color="red" size="4">The new and old leader must be offline to change leadership.</font>';
+			} else echo '<font color="red" size="4">Não foi possível trocar o líder.</font>';
+		} else echo '<font color="red" size="4">O líder atual e o novo precisam estar offline.</font>';
 	}
 
 	if (!empty($_POST['change_ranks'])) {
@@ -600,11 +600,11 @@ if ($highest_access >= 2) {
 							'0',
 							'0',
 							'$gid');");
-					echo '<h1>Guild board has been created.</h1>';
-				} else echo '<h1>Guild board already exist.</h1>';
+					echo '<p class="page-empty">Fórum da guild criado.</p>';
+				} else echo '<p class="page-empty">A guild já tem um fórum.</p>';
 
 		} else {
-			echo '<h1>Error: Guild board system is disabled.</h1>';
+			echo '<p class="page-empty">O fórum de guild está desativado.</p>';
 		}
 	}
 
@@ -634,8 +634,8 @@ if ($highest_access >= 2) {
 					mysql_insert("INSERT INTO `znote_guild_wars` (`limit`) VALUES ('$limit');");
 					header('Location: guilds.php?name='. $_GET['name']);
 					exit();
-				} else echo '<font color="red" size="4">This guild has already been invited to war(or you\'re trying to invite your own).</FONT>';
-			} else echo '<font color="red" size="4">That guild name does not exist.</font>';
+				} else echo '<font color="red" size="4">Essa guild já foi convidada para guerra, ou é a sua própria guild.</FONT>';
+			} else echo '<font color="red" size="4">Não existe guild com esse nome.</font>';
 		}
 
 		if (!empty($_POST['cancel_war_invite'])) {
@@ -668,9 +668,9 @@ if ($highest_access >= 2) {
 					?>
 					<form action="" method="post">
 						<ul>
-							<li>Create forum guild board:<br>
+							<li>Criar fórum da guild:<br>
 							<input type="hidden" name="forumGuildId" value="<?php echo $gid; ?>">
-							<input type="submit" value="Create Guild Board">
+							<input type="submit" value="Criar fórum">
 						</ul>
 					</form>
 					<?php
@@ -684,9 +684,9 @@ if ($highest_access >= 2) {
 			<!-- form to upload guild logo -->
 			<form action="" method="post" enctype="multipart/form-data">
 				<ul>
-					<li>Upload guild logo [.gif images only, 100x100px size]:<br>
+					<li>Enviar logo da guild (apenas .gif, 100x100 px):<br>
 						<input type="file" name="file" id="file" accept="image/gif">
-						<input type="submit" name="submit" value="Upload guild logo">
+						<input type="submit" name="submit" value="Enviar logo">
 					</li>
 				</ul>
 			</form>
@@ -704,19 +704,19 @@ if ($highest_access >= 2) {
 		<!-- forms to invite character -->
 		<form action="" method="post">
 			<ul>
-				<li>Invite Character to guild:<br>
+				<li>Convidar personagem:<br>
 					<input type="text" name="invite" placeholder="Character name">
-					<input type="submit" value="Invite Character">
+					<input type="submit" value="Convidar">
 				</li>
 			</ul>
 		</form>
 		<!-- Guild message of the day motd -->
 		<form action="" method="post">
 			<ul>
-				<li>Change guild message:</li>
+				<li>Mensagem da guild:</li>
 				<li>
 					<textarea name="motd" placeholder="Guild Message" cols="50" rows="3"><?php echo $guild['motd']; ?></textarea><br>
-					<input type="submit" value="Update guild message">
+					<input type="submit" value="Salvar mensagem">
 				</li>
 			</ul>
 		</form>
@@ -743,7 +743,7 @@ if ($highest_access >= 2) {
 						?>
 						</select>
 						<input type="text" name="guildnick" maxlength="15" placeholder="leave blank to erase">
-						<input type="submit" value="Change Nick">
+						<input type="submit" value="Trocar apelido">
 					</li>
 				</ul>
 			</form>
@@ -781,7 +781,7 @@ if ($highest_access >= 2) {
 						}
 						?>
 					</select>
-					<input type="submit" value="Promote Member">
+					<input type="submit" value="Promover membro">
 				</li>
 			</ul>
 		</form>
@@ -803,7 +803,7 @@ if ($highest_access >= 2) {
 					}
 					?>
 					</select>
-					<input type="submit" value="Remove member">
+					<input type="submit" value="Remover membro">
 				</li>
 			</ul>
 		</form>
@@ -813,7 +813,7 @@ if ($highest_access >= 2) {
 		<!-- forms to change rank titles -->
 		<form action="" method="post">
 			<ul>
-				<li><b>Change rank titles:</b><br>
+				<li><b>Nomes dos cargos:</b><br>
 					<?php
 						$rank_count = 1;
 						foreach ($ranks as $rank) {
@@ -821,7 +821,7 @@ if ($highest_access >= 2) {
 						}
 						echo '<input type="hidden" name="change_ranks" value="' . $gid . '" />';
 					?>
-					<input type="submit" value="Update Ranks">
+					<input type="submit" value="Salvar cargos">
 				</li>
 			</ul>
 		</form>
@@ -830,7 +830,7 @@ if ($highest_access >= 2) {
 			<ul>
 				<li><b>DELETE GUILD (All members must be offline):</b><br>
 					<?php echo '<input type="hidden" name="disband" value="' . $gid . '" />'; ?>
-					<input type="submit" value="Disband Guild">
+					<input type="submit" value="Desfazer guild">
 				</li>
 			</ul>
 		</form>
@@ -838,7 +838,7 @@ if ($highest_access >= 2) {
 		<?php if ($members > 1) { ?>
 		<form action="" method="post">
 			<ul>
-				<li><b>Change Leadership with:</b><br>
+				<li><b>Passar a liderança para:</b><br>
 					<select name="new_leader">
 					<?php
 					//$gid = get_guild_id($_GET['name']);
@@ -850,19 +850,19 @@ if ($highest_access >= 2) {
 					}
 					?>
 					</select>
-					<input type="submit" value="Change Leadership">
+					<input type="submit" value="Trocar líder">
 				</li>
 			</ul>
 		</form>
 		<?php } ?>
 		<?php if ($config['ServerEngine'] == 'TFS_02' || $config['ServerEngine'] == 'OTHIRE' || $config['ServerEngine'] == 'TFS_10' && $config['guildwar_enabled'] === true) { ?>
-		<h2>Guild War Management:</h2>
+		<h2>Guerras da guild</h2>
 		<form action="" method="post">
 			<ul>
-				<li>Invite guild to war:<br>
+				<li>Convidar guild para guerra:<br>
 					<input type="text" name="warinvite" placeholder="Guild name">
 					<input type="number" min="10" max="999" name="limit">
-					<input type="submit" value="Invite Guild">
+					<input type="submit" value="Convidar guild">
 				</li>
 			</ul>
 		</form>
@@ -870,7 +870,7 @@ if ($highest_access >= 2) {
 			form {display: inline;}
 			#btnspace{margin-left:100px;}
 		</style>
-		<table id="guildsTable" class="table table-striped table-hover"><tr class="yellow"><th>Aggressor</th><th>Information</th><th>Enemy</th></tr>
+		<table id="guildsTable" class="table table-striped table-hover"><tr class="yellow"><th>Agressor</th><th>Informações</th><th>Inimigo</th></tr>
 		<?php
 		$i = 0;
 		$wars = mysql_select_multi("SELECT `guild1`, `guild2`, `name1`, `name2`, `started`, (SELECT `limit` FROM `znote_guild_wars` WHERE `znote_guild_wars`.`id` = `guild_wars`.`id`) AS `limit` FROM `guild_wars` WHERE (`guild1` = '$gid' OR `guild2` = '$gid') AND `status` = 0 ORDER BY `started` DESC");
@@ -878,19 +878,19 @@ if ($highest_access >= 2) {
 			foreach($wars as $war) {
 				$i++;
 				echo '<tr><td><a href="guilds.php?name='.$war['name1'].'">'.$war['name1'].'</a></td><td>';
-				echo '<center><b>Pending invitation</b><br />Invited on ' . getClock($war['started'], true) . '.<br />The frag limit is set to ' . $war['limit'] . ' frags.<br />';
+				echo '<center><b>Convite pendente</b><br />Convidada em ' . getClock($war['started'], true) . '.<br />Limite de frags: ' . $war['limit'] . ' frags.<br />';
 				if ($war['guild1'] == $gid) {
-					echo '<br /><form action="" method="post"><input type="hidden" name="cancel_war_invite" value="'.$war['guild2'].'" /><input type="submit" value="Cancel Invitation"></form>';
+					echo '<br /><form action="" method="post"><input type="hidden" name="cancel_war_invite" value="'.$war['guild2'].'" /><input type="submit" value="Cancelar convite"></form>';
 				} else if ($war['guild2'] == $gid) {
-					echo '<br><form action="" method="post"><input type="hidden" name="accept_war_invite" value="'.$war['guild1'].'" /><input type="submit" value="Accept Invitation"></form>';
-					echo '<form action="" method="post"><input type="hidden" name="reject_war_invite" value="'.$war['guild1'].'" /><input type="submit" ID="btnspace" value="Reject Invitation"></form>';
+					echo '<br><form action="" method="post"><input type="hidden" name="accept_war_invite" value="'.$war['guild1'].'" /><input type="submit" value="Aceitar convite"></form>';
+					echo '<form action="" method="post"><input type="hidden" name="reject_war_invite" value="'.$war['guild1'].'" /><input type="submit" ID="btnspace" value="Recusar convite"></form>';
 				}
 				echo '</center></td><td><a href="guilds.php?name='.$war['name2'].'">'.$war['name2'].'</a></td></tr>';
 			}
 		}
 
 			if ($i == 0)
-				echo '<tr><td colspan="3"><center>Currently there are no pending invitations.</center></td></tr>';
+				echo '<tr><td colspan="3"><center>Nenhum convite pendente.</center></td></tr>';
 				echo '</table>';
 		} } ?>
 		<?php
@@ -911,13 +911,13 @@ if ($config['guildwar_enabled'] === true) {
 	}
 	if ($war_exist) {
 		?>
-		<h2>War overview:</h2>
+		<h2>Guerras</h2>
 		<table>
 			<tr class="yellow">
-				<td>Attacker:</td>
-				<td>Defender:</td>
-				<td>status:</td>
-				<td>started:</td>
+				<td>Atacante</td>
+				<td>Defensor</td>
+				<td>Situação</td>
+				<td>Início</td>
 			</tr>
 				<?php
 				foreach ($wardata as $wars) {
@@ -949,29 +949,29 @@ if (user_logged_in() === true) {
 	if ($bool) {
 $forumExist = mysql_select_single("SELECT `id` FROM `znote_forum` WHERE `guild_id`='$gid' LIMIT 1;");
 if ($forumExist !== false) {
-	?> - <font size="4"><a href="forum.php?cat=<?php echo $forumExist['id']; ?>">Visit Guild Board</a></font><br><br><br><?php
+	?> - <font size="4"><a href="forum.php?cat=<?php echo $forumExist['id']; ?>">Ver fórum da guild</a></font><br><br><br><?php
 }
 ?>
 
 <form action="" method="post">
 	<ul>
 		<li>
-			Leave Guild:<br>
+			Sair da guild:<br>
 			<select name="leave_guild">
-				<option disabled>With...</option>
+				<option disabled>Com o personagem...</option>
 			<?php
 			for ($i = 0; $i < $char_count; $i++) {
 				foreach ($players as $player) {
 					if ($player['name'] == $characters[$i]) {
 						$data = get_player_guild_data($player['id']);
 						if ($data['rank_level'] != 3) echo '<option value="'. $characters[$i] .'">'. $characters[$i] .'</option>';
-						else echo '<option disabled>'. $characters[$i] .' [disabled:Leader]</option>';
+						else echo '<option disabled>'. $characters[$i] .' (líder)</option>';
 					}
 				}
 			}
 			?>
 			</select>
-			<input type="submit" value="Leave Guild">
+			<input type="submit" value="Sair da guild">
 		</li>
 	</ul>
 </form>

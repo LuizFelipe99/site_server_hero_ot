@@ -84,7 +84,7 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 				<!-- Player Position -->
 				<?php if ($profile_data['group_id'] > 1): ?>
 					<tr>
-						<td>Position</td>
+						<td>Cargo</td>
 						<td><?php echo group_id_to_name($profile_data['group_id']); ?></td>
 					</tr>
 				<?php endif;
@@ -92,13 +92,13 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 				$deletion_time = mysql_select_single("SELECT `time` FROM `znote_deleted_characters` WHERE `character_name`='{$name}' AND `done` = '0' LIMIT 1;");
 				if ($deletion_time !== false): ?>
 					<tr>
-						<td colspan="2" style="color: red;">Flagged for deletion by owner after <?php echo $deletion_time['time']; ?>.</td>
+						<td colspan="2" style="color: red;">Será apagado pelo dono após <?php echo $deletion_time['time']; ?>.</td>
 					</tr>
 				<?php endif; ?>
 				<!-- Player male / female -->
 				<tr>
-					<td>Sex</td>
-					<td><?php echo ($profile_data['sex'] == 1) ? 'Male' : 'Female'; ?></td>
+					<td>Sexo</td>
+					<td><?php echo ($profile_data['sex'] == 1) ? 'Masculino' : 'Feminino'; ?></td>
 				</tr>
 				<!-- Player level -->
 				<tr>
@@ -107,7 +107,7 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 				</tr>
 				<!-- Player vocation -->
 				<tr>
-					<td>Vocation</td>
+					<td>Vocação</td>
 					<td><?php echo vocation_id_to_name($profile_data['vocation']); ?></td>
 				</tr>
 				<!-- Player guild -->
@@ -119,13 +119,13 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 				<?php endif; ?>
 				<!-- Player last login -->
 				<tr>
-					<td>Last Login</td>
-					<td><?php echo ($profile_data['lastlogin'] != 0) ? getClock($profile_data['lastlogin'], true, true) : 'Never.'; ?></td>
+					<td>Último login</td>
+					<td><?php echo ($profile_data['lastlogin'] != 0) ? getClock($profile_data['lastlogin'], true, true) : 'Nunca'; ?></td>
 				</tr>
 				<!-- Achievement start -->
 				<?php if ($config['Ach'] && (int)$achievementPoints['sum'] > 0): ?>
 					<tr>
-						<td>Achievement Points</td>
+						<td>Pontos de conquista</td>
 						<td><?php echo (int)$achievementPoints['sum']; ?></td>
 					</tr>
 				<?php endif; ?>
@@ -151,7 +151,7 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 					if ($houses !== false) {
 						foreach ($houses as $h): ?>
 							<tr>
-								<td>House</td>
+								<td>Casa</td>
 								<td><?php echo $h['name'] . ', ' . $config['towns'][$h['town_id']]; ?></td>
 							</tr>
 						<?php endforeach;
@@ -161,11 +161,11 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 				<!-- Display player status -->
 				<tr class="status_<?php echo ($profile_data['online']) ? 'online' : 'offline'; ?>">
 					<td>Status</td>
-					<td><?php echo ($profile_data['online']) ? 'online' : 'offline'; ?></td>
+					<td><?php echo ($profile_data['online']) ? 'Online' : 'Offline'; ?></td>
 				</tr>
 				<!-- Player created -->
 				<tr>
-					<td>Created</td>
+					<td>Criado em</td>
 					<td><?php echo getClock($profile_znote_data['created'], true); ?></td>
 				</tr>
 
@@ -205,7 +205,7 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 								'imbuements' => $itemImbuements,
 							);
 						}
-						$elementalBuildNames = array(0 => 'Physical', 1 => 'Energy', 2 => 'Earth', 3 => 'Fire', 9 => 'Ice', 10 => 'Holy', 11 => 'Death');
+						$elementalBuildNames = array(0 => 'Físico', 1 => 'Energia', 2 => 'Terra', 3 => 'Fogo', 9 => 'Gelo', 10 => 'Sagrado', 11 => 'Morte');
 
 						$soulStamina = (in_array($config['ServerEngine'], ['TFS_10']))
 							? " `soul`, `stamina`,"
@@ -819,7 +819,7 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 						<td>
 							<div class="elemental_build_list">
 								<?php foreach ($elementalBuildPoints as $elementalBuildPoint): $combatType = (int) $elementalBuildPoint['combat_type']; ?>
-									<span><?php echo isset($elementalBuildNames[$combatType]) ? $elementalBuildNames[$combatType] : 'Element ' . $combatType; ?>: <strong><?php echo (int) $elementalBuildPoint['points']; ?></strong></span>
+									<span><?php echo isset($elementalBuildNames[$combatType]) ? $elementalBuildNames[$combatType] : 'Elemento ' . $combatType; ?>: <strong><?php echo (int) $elementalBuildPoint['points']; ?></strong></span>
 								<?php endforeach; ?>
 							</div>
 						</td>
@@ -854,11 +854,11 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 			");
 			$c_achs = $config['achievements'];
 			$toggle = array(
-				'show' => '<a href="#show">Show</a>',
-				'hide' => '<a href="#hide">Hide</a>'
+				'show' => '<a href="#show">Mostrar</a>',
+				'hide' => '<a href="#hide">Esconder</a>'
 			);
 			if ($achievements !== false): ?>
-				<h3>Achievements: <label id="ac_label_hide" for="ac_toggle_hide"><?php echo $toggle['show']; ?></label></h3>
+				<h3>Conquistas: <label id="ac_label_hide" for="ac_toggle_hide"><?php echo $toggle['show']; ?></label></h3>
 				<!-- <div id="accordion">
 					<h3>Show/hide player achievements</h3>
 					<div>
@@ -869,9 +869,9 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 				<table class="achievements">
 					<thead>
 						<tr>
-							<th>Name</th>
-							<th>Description</th>
-							<th>Points</th>
+							<th>Nome</th>
+							<th>Descrição</th>
+							<th>Pontos</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -912,7 +912,7 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 		<table class="deathlist">
 			<thead>
 				<tr class="yellow">
-					<th colspan="2">Death List</th>
+					<th colspan="2">Mortes</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -946,9 +946,9 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 								<td><?php echo getClock($d['time'], true, true); ?></td>
 								<td>
 									<?php
-									echo "Killed at level ".$d['level']." by {$lasthit}";
+									echo "Morreu no level ".$d['level']." para {$lasthit}";
 									if ($d['unjustified']) {
-										echo " <font color='red' style='font-style: italic;'>(unjustified)</font>";
+										echo " <font color='red' style='font-style: italic;'>(injustificada)</font>";
 									}
 									$mostdmg = ($d['mostdamage_by'] !== $d['killed_by']) ? true : false;
 									if ($mostdmg) {
@@ -956,13 +956,13 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 										? "<a href='characterprofile.php?name=".$d['mostdamage_by']."'>".$d['mostdamage_by']."</a>"
 										: $d['mostdamage_by'];
 
-										echo "<br>and by $mostdmg.";
+										echo "<br>e para $mostdmg.";
 
 										if ($d['mostdamage_unjustified']) {
-											echo " <font color='red' style='font-style: italic;'>(unjustified)</font>";
+											echo " <font color='red' style='font-style: italic;'>(injustificada)</font>";
 										}
 									} else {
-										echo " <b>(soloed)</b>";
+										echo " <b>(sozinho)</b>";
 									}
 									?>
 								</td>
@@ -972,7 +972,7 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 					} else {
 						?>
 						<tr>
-							<td colspan="2">This player has never died.</td>
+							<td colspan="2">Este personagem nunca morreu.</td>
 						</tr>
 						<?php
 					}
@@ -988,13 +988,13 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 							?>
 							<tr>
 								<td><?php echo getClock($value['time'], true, true); ?></td>
-								<td><?php echo 'Killed at level '. $value['level'] .' by '. $value['killed_by']; ?></td>
+								<td><?php echo 'Morreu no level '. $value['level'] .' para '. $value['killed_by']; ?></td>
 							</tr>
 						<?php endforeach;
 					} else {
 						?>
 						<tr>
-							<td colspan="2">This player has never died.</td>
+							<td colspan="2">Este personagem nunca morreu.</td>
 						</tr>
 						<?php
 					}
@@ -1022,13 +1022,13 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 							?>
 							<tr>
 								<td><?php echo getClock($value['date'], true, true); ?></td>
-								<td><?php echo 'Killed at level '. $value['level'] .' by '. $value[3]; ?></td>
+								<td><?php echo 'Morreu no level '. $value['level'] .' para '. $value[3]; ?></td>
 							</tr>
 						<?php endforeach;
 					} else {
 						?>
 						<tr>
-							<td colspan="2">This player has never died.</td>
+							<td colspan="2">Este personagem nunca morreu.</td>
 						</tr>
 						<?php
 					}
@@ -1062,12 +1062,12 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 					if ($cquest[3] == 1) {
 						if ($completedquests != 0) {
 							if ($firstrun == 1): ?>
-								<b> Quest progression </b>
+								<b> Progresso de quests </b>
 								<table id="characterprofileQuest" class="table table-striped table-hover">
 									<thead>
 										<tr class="yellow">
-											<th>Quest:</th>
-											<th>progression:</th>
+											<th>Quest</th>
+											<th>Progresso</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -1135,14 +1135,14 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 		if ($otherChars !== false) {
 			?>
 			<li>
-				<b>Other visible characters on this account:</b><br>
+				<b>Outros personagens desta conta:</b><br>
 				<table id="characterprofileTable" class="table table-striped table-hover">
 					<tr class="yellow">
-						<th>Name:</th>
-						<th>Level:</th>
-						<th>Vocation:</th>
-						<th>Last login:</th>
-						<th>Status:</th>
+						<th>Nome</th>
+						<th>Level</th>
+						<th>Vocação</th>
+						<th>Último login</th>
+						<th>Status</th>
 					</tr>
 					<?php
 					// Add character rows
@@ -1152,7 +1152,7 @@ if (isset($_GET['name']) === true && empty($_GET['name']) === false) {
 							<td><a href="characterprofile.php?name=<?php echo $char['name']; ?>"><?php echo $char['name']; ?></a></td>
 							<td><?php echo (int)$char['level']; ?></td>
 							<td><?php echo vocation_id_to_name($char['vocation']); ?></td>
-							<td><?php echo ($char['lastlogin'] != 0) ? getClock($char['lastlogin'], true, true) : 'Never.'; ?></td>
+							<td><?php echo ($char['lastlogin'] != 0) ? getClock($char['lastlogin'], true, true) : 'Nunca'; ?></td>
 							<td><?php echo ($char['online']) ? 'online' : 'offline'; ?></td>
 						</tr>
 						<?php

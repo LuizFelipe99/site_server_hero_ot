@@ -36,15 +36,15 @@ $rowsPerPage = $highscore['rowsPerPage'];
 
 function skillName($type) {
 	$types = array(
-		1 => "Club",
-		2 => "Sword",
-		3 => "Axe",
-		4 => "Distance",
-		5 => "Shield",
-		6 => "Fish",
-		7 => "Experience", // Hardcoded
-		8 => "Magic Level", // Hardcoded
-		9 => "Fist", // Since 0 returns false I will make 9 = 0. :)
+		1 => "Clava",
+		2 => "Espada",
+		3 => "Machado",
+		4 => "Distância",
+		5 => "Escudo",
+		6 => "Pesca",
+		7 => "Experiência",
+		8 => "Magic Level",
+		9 => "Punho",
 	);
 	return $types[(int)$type];
 }
@@ -66,24 +66,24 @@ if ($vocGroups) {
 	$vocGroup = (is_array($vocGroups[$vocation])) ? $vocGroups[$vocation] : $vocGroups[$vocGroups[$vocation]];
 	?>
 
-	<h1>Ranking for <?php echo skillName($type) .", ". (($vocation === 'all') ? 'any vocation' : vocation_id_to_name($vocation)) ?>.</h1>
+	<?php echo render_page_header('fa-trophy', 'Highscores', 'Ranking de ' . skillName($type), ($vocation === 'all') ? 'Todas as vocações' : vocation_id_to_name($vocation)); ?>
 
-	<form action="" method="GET">
+	<form action="" method="GET" class="page-filters">
 
 		<select name="type">
-			<option value="7" <?php if ($type == 7) echo "selected"; ?>>Experience</option>
-			<option value="8" <?php if ($type == 8) echo "selected"; ?>>Magic</option>
-			<option value="5" <?php if ($type == 5) echo "selected"; ?>>Shield</option>
-			<option value="2" <?php if ($type == 2) echo "selected"; ?>>Sword</option>
-			<option value="1" <?php if ($type == 1) echo "selected"; ?>>Club</option>
-			<option value="3" <?php if ($type == 3) echo "selected"; ?>>Axe</option>
-			<option value="4" <?php if ($type == 4) echo "selected"; ?>>Distance</option>
-			<option value="6" <?php if ($type == 6) echo "selected"; ?>>Fish</option>
-			<option value="9" <?php if ($type == 9) echo "selected"; ?>>Fist</option>
+			<option value="7" <?php if ($type == 7) echo "selected"; ?>>Experiência</option>
+			<option value="8" <?php if ($type == 8) echo "selected"; ?>>Magic Level</option>
+			<option value="5" <?php if ($type == 5) echo "selected"; ?>>Escudo</option>
+			<option value="2" <?php if ($type == 2) echo "selected"; ?>>Espada</option>
+			<option value="1" <?php if ($type == 1) echo "selected"; ?>>Clava</option>
+			<option value="3" <?php if ($type == 3) echo "selected"; ?>>Machado</option>
+			<option value="4" <?php if ($type == 4) echo "selected"; ?>>Distância</option>
+			<option value="6" <?php if ($type == 6) echo "selected"; ?>>Pesca</option>
+			<option value="9" <?php if ($type == 9) echo "selected"; ?>>Punho</option>
 		</select>
 
 		<select name="vocation">
-			<option value="all" <?php if (!is_int($vocation)) echo "selected"; ?>>Any vocation</option>
+			<option value="all" <?php if (!is_int($vocation)) echo "selected"; ?>>Todas as vocações</option>
 			<?php
 			foreach ($configVocations as $v_id => $v_data) {
 				if ($v_data['fromVoc'] === false) {
@@ -99,31 +99,31 @@ if ($vocGroups) {
 			$pages = ($vocGroup[$type] !== false) ? ceil(min(($highscore['rows'] / $highscore['rowsPerPage']), (count($vocGroup[$type]) / $highscore['rowsPerPage']))) : 1;
 			for ($i = 0; $i < $pages; $i++) {
 				$x = $i + 1;
-				if ($x == $page) echo "<option value='".$x."' selected>Page: ".$x."</option>";
-				else echo "<option value='".$x."'>Page: ".$x."</option>";
+				if ($x == $page) echo "<option value='".$x."' selected>Página ".$x."</option>";
+				else echo "<option value='".$x."'>Página ".$x."</option>";
 			}
 			?>
 		</select>
 
-		<input type="submit" value=" View " class="btn btn-info">
+		<button type="submit" class="button-play"><i class="fa fa-search"></i> Ver ranking</button>
 	</form>
 
-	<table id="highscoresTable" class="table table-striped table-hover">
+	<table id="highscoresTable" class="page-table">
 
 		<tr class="yellow">
 			<?php if ($loadOutfits) echo "<td>Outfit</td>"; ?>
-			<td>Rank</td>
-			<td>Name</td>
-			<td>Vocation</td>
-			<td>Level</td>
-			<?php if ($type === 7) echo "<td>Points</td>"; ?>
+			<td>#</td>
+			<td>Nome</td>
+			<td>Vocação</td>
+			<td><?php echo $type === 7 ? 'Level' : 'Nível'; ?></td>
+			<?php if ($type === 7) echo "<td>Experiência</td>"; ?>
 		</tr>
 
 		<?php
 		if ($vocGroup[$type] === false) {
 			?>
 			<tr>
-				<td colspan="5">Nothing to show here yet.</td>
+				<td colspan="5">Ainda não há ninguém neste ranking.</td>
 			</tr>
 			<?php
 		} else {
@@ -139,7 +139,7 @@ if ($vocGroups) {
 						<td><?php echo $flag; ?><a href="characterprofile.php?name=<?php echo $vocGroup[$type][$i]['name']; ?>"><?php echo $vocGroup[$type][$i]['name']; ?></a></td>
 						<td><?php echo vocation_id_to_name($vocGroup[$type][$i]['vocation']); ?></td>
 						<td><?php echo $vocGroup[$type][$i]['value']; ?></td>
-						<?php if ($type === 7) echo "<td>". $vocGroup[$type][$i]['experience'] ."</td>"; ?>
+						<?php if ($type === 7) echo "<td>". number_format((int) $vocGroup[$type][$i]['experience'], 0, ',', '.') ."</td>"; ?>
 					</tr>
 					<?php
 				}

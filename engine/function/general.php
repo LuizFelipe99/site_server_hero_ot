@@ -592,9 +592,9 @@ function hide_char_to_name($id) {
 function online_id_to_name($id) {
 	$id = (int)$id;
 	if ($id == 1) {
-		return '<font class="status_online">ONLINE</font>';
+		return '<span class="status_online">Online</span>';
 	} else {
-		return '<font class="status_offline">offline</font>';
+		return '<span class="status_offline">Offline</span>';
 	}
 }
 

@@ -55,7 +55,7 @@
 	function getClock($time = false, $format = false, $adjust = true) {
 		if ($time === false) $time = time();
 		// Date string representation
-		$date = "d F Y (H:i)"; // 15 July 2013 (13:50)
+		$date = "d/m/Y H:i";
 		if ($adjust) $adjust = (1 * 3600); // Adjust to fit your timezone.
 		else $adjust = 0;
 		if ($format) return date($date, $time+$adjust);

@@ -1,39 +1,46 @@
-<?php require_once 'engine/init.php'; include 'layout/overall/header.php';
+<?php
+require_once 'engine/init.php';
+include 'layout/overall/header.php';
+
 $cache = new Cache('engine/cache/deaths');
 if ($cache->hasExpired()) {
-
-	if ($config['ServerEngine'] == 'TFS_02' || $config['ServerEngine'] == 'TFS_10') {
-		$deaths = fetchLatestDeaths();
-	} else if ($config['ServerEngine'] == 'TFS_03' || $config['ServerEngine'] == 'OTHIRE') {
-		$deaths = fetchLatestDeaths_03(30);
-	}
-	$cache->setContent($deaths);
+	$latest_deaths = fetchLatestDeaths();
+	$cache->setContent($latest_deaths);
 	$cache->save();
 } else {
-	$deaths = $cache->load();
+	$latest_deaths = $cache->load();
 }
-if ($deaths) {
+
+echo render_page_header('fa-bolt', 'Comunidade', 'Mortes recentes', 'As últimas mortes do servidor, para monstros e para outros jogadores.');
+
+if (empty($latest_deaths)) {
+	echo '<p class="page-empty">Nenhuma morte registrada ainda.</p>';
+	include 'layout/overall/footer.php';
+	exit();
+}
 ?>
-<h1>Latest Deaths</h1>
-<table id="deathsTable" class="table table-striped">
-	<tr class="yellow">
-		<th>Victim</th>
-		<th>Time</th>
-		<th>Killer</th>
-	</tr>
-	<?php foreach ($deaths as $death) {
-		echo '<tr>';
-		echo "<td>At level ". $death['level'] .": <a href='characterprofile.php?name=". $death['victim'] ."'>". $death['victim'] ."</a></td>";
-		echo "<td>". getClock($death['time'], true) ."</td>";
-		if ($death['is_player'] == 1) echo "<td>Player: <a href='characterprofile.php?name=". $death['killed_by'] ."'>". $death['killed_by'] ."</a></td>";
-		else if ($death['is_player'] == 0) {
-			if ($config['ServerEngine'] == 'TFS_03') echo "<td>Monster: ". ucfirst(str_replace("a ", "", $death['killed_by'])) ."</td>";
-			else echo "<td>Monster: ". ucfirst($death['killed_by']) ."</td>";
-		}
-		else echo "<td>". $death['killed_by'] ."</td>";
-		echo '</tr>';
-	} ?>
+<table id="deathsTable" class="page-table">
+	<thead>
+		<tr>
+			<th>Vítima</th>
+			<th>Quando</th>
+			<th>Morto por</th>
+		</tr>
+	</thead>
+	<tbody>
+		<?php foreach ($latest_deaths as $latest_death): ?>
+			<tr>
+				<td><a href="characterprofile.php?name=<?php echo urlencode($latest_death['victim']); ?>"><?php echo htmlspecialchars($latest_death['victim']); ?></a> <span class="page-muted">level <?php echo (int) $latest_death['level']; ?></span></td>
+				<td><?php echo getClock($latest_death['time'], true); ?></td>
+				<td>
+					<?php if ((int) $latest_death['is_player'] === 1): ?>
+						<a href="characterprofile.php?name=<?php echo urlencode($latest_death['killed_by']); ?>"><?php echo htmlspecialchars($latest_death['killed_by']); ?></a> <span class="page-tag">Jogador</span>
+					<?php else: ?>
+						<?php echo htmlspecialchars(ucfirst($latest_death['killed_by'])); ?>
+					<?php endif; ?>
+				</td>
+			</tr>
+		<?php endforeach; ?>
+	</tbody>
 </table>
-<?php
-} else echo 'No deaths exist.';
-include 'layout/overall/footer.php'; ?>
+<?php include 'layout/overall/footer.php'; ?>
