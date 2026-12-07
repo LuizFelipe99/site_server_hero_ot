@@ -38,7 +38,7 @@
 
 	.hero { min-height: 440px; }
 	.hero-content { flex-direction: column; align-items: stretch; }
-	.hero-today { flex-basis: auto; }
+	.hero-trailer { align-self: center; width: min(240px, 70vw); }
 	.hero-compact { min-height: 180px; }
 
 	.feedContainer {

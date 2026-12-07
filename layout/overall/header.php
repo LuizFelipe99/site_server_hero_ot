@@ -6,15 +6,6 @@
 	$is_home_page = ($current_page_name === '' || $current_page_name === 'index');
 	$players_online_count = user_count_online();
 
-	$hero_today = null;
-	if ($is_home_page) {
-		require_once __DIR__ . '/../../engine/function/boosted.php';
-		$hero_boosted_creatures = loadBoostedCreaturesWithCache(120);
-		$hero_today = array(
-			'boosted' => is_array($hero_boosted_creatures) ? $hero_boosted_creatures : array('creature' => null, 'boss' => null),
-			'nextServerSave' => home_next_server_save(),
-		);
-	}
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR" dir="ltr">
@@ -29,9 +20,9 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
-		<link rel="stylesheet" href="layout/css/style.css?aio=10">
+		<link rel="stylesheet" href="layout/css/style.css?aio=11">
 		<link rel="stylesheet" href="layout/fontawesome/css/font-awesome.min.css?aio=1">
-		<link rel="stylesheet" href="layout/css/resp.css?aio=4">
+		<link rel="stylesheet" href="layout/css/resp.css?aio=5">
 
 		<script src="layout/js/jquery.js" charset="utf-8"></script>
 
@@ -63,7 +54,6 @@
 			<div class="hero-backdrop"></div>
 			<div class="hero-content">
 				<div class="hero-main">
-					<span class="hero-eyebrow"><span class="status-dot"></span><?php echo $players_online_count; ?> jogadores online</span>
 					<h1 class="hero-brand">
 						<img class="hero-emblem" src="layout/img/noxum-emblem.webp?v=1" alt="" width="512" height="508">
 						<span class="hero-wordmark"><?php echo $layout_server_wordmark; ?><small class="hero-wordmark-suffix"><?php echo $layout_server_wordmark_suffix; ?></small></span>
@@ -77,7 +67,15 @@
 						</div>
 					<?php endif; ?>
 				</div>
-				<?php if ($hero_today !== null) include 'layout/widgets/hero_today.php'; ?>
+				<?php if ($is_home_page): ?>
+					<figure class="hero-trailer">
+						<video class="hero-trailer-video" autoplay muted loop playsinline preload="metadata" poster="layout/video/noxum-arena-poster.webp?v=1" data-trailer-video>
+							<source src="layout/video/noxum-arena.mp4?v=1" type="video/mp4">
+						</video>
+						<button type="button" class="hero-trailer-sound" data-trailer-sound aria-pressed="false"><i class="fa fa-volume-off"></i> <span>Ativar som</span></button>
+						<figcaption class="hero-trailer-caption"><span>Novo</span> Arena de Bosses</figcaption>
+					</figure>
+				<?php endif; ?>
 			</div>
 		</header>
 

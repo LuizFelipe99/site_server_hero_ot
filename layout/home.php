@@ -206,4 +206,4 @@
 	</div>
 
 </section>
-<script src="layout/js/home.js?v=1" defer></script>
+<script src="layout/js/home.js?v=2" defer></script>

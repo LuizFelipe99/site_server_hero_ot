@@ -129,6 +129,27 @@
 		window.setInterval(refreshTimer, 1000);
 	}
 
+	function setupTrailerSound(soundButton) {
+		var trailerVideo = soundButton.parentNode.querySelector('[data-trailer-video]');
+		var soundIcon = soundButton.querySelector('.fa');
+		var soundLabel = soundButton.querySelector('span');
+		if (!trailerVideo) {
+			return;
+		}
+
+		soundButton.addEventListener('click', function () {
+			trailerVideo.muted = !trailerVideo.muted;
+			if (!trailerVideo.muted) {
+				trailerVideo.currentTime = 0;
+				trailerVideo.play();
+			}
+			soundButton.setAttribute('aria-pressed', trailerVideo.muted ? 'false' : 'true');
+			soundIcon.className = trailerVideo.muted ? 'fa fa-volume-off' : 'fa fa-volume-up';
+			soundLabel.textContent = trailerVideo.muted ? 'Ativar som' : 'Desativar som';
+		});
+	}
+
 	document.querySelectorAll('[data-showcase]').forEach(setupShowcase);
+	document.querySelectorAll('[data-trailer-sound]').forEach(setupTrailerSound);
 	document.querySelectorAll('[data-countdown-target]').forEach(setupCountdown);
 })();
