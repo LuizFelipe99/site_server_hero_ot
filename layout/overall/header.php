@@ -29,9 +29,9 @@
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
-		<link rel="stylesheet" href="layout/css/style.css?aio=9">
+		<link rel="stylesheet" href="layout/css/style.css?aio=10">
 		<link rel="stylesheet" href="layout/fontawesome/css/font-awesome.min.css?aio=1">
-		<link rel="stylesheet" href="layout/css/resp.css?aio=3">
+		<link rel="stylesheet" href="layout/css/resp.css?aio=4">
 
 		<script src="layout/js/jquery.js" charset="utf-8"></script>
 

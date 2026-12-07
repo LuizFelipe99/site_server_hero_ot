@@ -227,11 +227,13 @@ div.relative { position: relative; }
 .nav-account > ul > li > a { height: auto !important; }
 .nav-account .nav-cta,
 .nav-account .nav-cta-ghost {
-	padding: 7px 16px !important;
+	padding: 6px 14px !important;
 	border-radius: var(--radius-control);
 	font-family: var(--font-display);
+	font-size: 0.84rem !important;
 	font-weight: 700 !important;
 	letter-spacing: 0.03em;
+	white-space: nowrap;
 }
 .nav-account .nav-cta {
 	color: #fff4dc !important;
@@ -2140,20 +2142,6 @@ ul.linkbuttons li:last-child:nth-child(odd) { grid-column: span 2; }
 @media (prefers-reduced-motion: reduce) { .event-card-pulse { animation: none; } }
 
 .discord-icon { flex: 0 0 auto; vertical-align: -3px; }
-.nav-account .nav-discord {
-	display: inline-flex !important;
-	align-items: center;
-	gap: 7px;
-	padding: 7px 14px !important;
-	font-family: var(--font-display);
-	font-weight: 700 !important;
-	letter-spacing: 0.03em;
-	color: #ffffff !important;
-	background: #5865f2;
-	border: 1px solid rgba(255, 255, 255, 0.18);
-	border-radius: var(--radius-control);
-}
-.nav-account .nav-discord:hover { background: #4752c4; }
 .button-discord {
 	display: inline-flex;
 	align-items: center;
@@ -2435,3 +2423,20 @@ ul.linkbuttons li:last-child:nth-child(odd) { grid-column: span 2; }
 @media (prefers-reduced-motion: reduce) {
 	.showcase-slide, .showcase-slide.is-active { transition: none; }
 }
+
+.site-topbar { background: #070606; border-bottom: 1px solid var(--color-border); font-size: 0.8rem; }
+.site-topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1240px; height: 34px; margin: 0 auto; padding: 0 24px; }
+.topbar-links, .topbar-status { display: flex; align-items: center; gap: 18px; }
+.topbar-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--color-text-muted); }
+.topbar-links a:hover { color: var(--color-gold-light); }
+.topbar-links .fa, .topbar-links .discord-icon { color: var(--color-gold-dark); transition: color 0.15s ease; }
+.topbar-links .discord-icon { width: 15px; height: 15px; }
+.topbar-links a:hover .fa, .topbar-links a:hover .discord-icon { color: var(--color-gold); }
+.topbar-status { color: var(--color-text-faint); }
+.topbar-online { display: inline-flex; align-items: center; gap: 7px; color: var(--color-text-muted); }
+.topbar-save .fa { margin-right: 4px; color: var(--color-gold-dark); }
+
+.footer-social { display: flex; gap: 10px; }
+.footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; font-size: 1.1rem; color: var(--color-gold); background: var(--color-surface-sunken); border: 1px solid var(--color-border); border-radius: 50%; transition: border-color 0.15s ease, color 0.15s ease; }
+.footer-social a:hover { color: var(--color-gold-light); border-color: var(--color-ember); }
+.footer-social .discord-icon { width: 18px; height: 18px; vertical-align: 0; }

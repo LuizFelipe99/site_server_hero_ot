@@ -3,6 +3,7 @@
 	$layout_server_wordmark = "Noxum";
 	$layout_server_wordmark_suffix = "OT";
 	$layout_discord_url = "https://discord.gg/bMuhhHqX2";
+	$layout_instagram_url = "https://instagram.com/noxumot";
 
 	if (!function_exists('render_discord_icon')) {
 		function render_discord_icon() {

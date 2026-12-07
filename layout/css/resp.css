@@ -61,6 +61,9 @@
 	.postHolder .header b { font-size: 1.3rem; }
 	.footer-inner { flex-direction: column; align-items: flex-start; }
 	.footer-meta { text-align: left; }
+	.topbar-save { display: none; }
+	.site-topbar .container { padding: 0 12px; }
+	.topbar-links { gap: 12px; }
 	.hero-brand { gap: 12px; }
 	.showcase-viewport { aspect-ratio: auto; }
 	.showcase-slide { position: relative; display: none; }

@@ -15,7 +15,7 @@
 		<div class="showcase-viewport">
 			<?php foreach ($home_showcase_slides as $home_slide_index => $home_slide): ?>
 				<article class="showcase-slide<?php if ($home_slide_index === 0) echo ' is-active'; ?>" data-showcase-slide id="showcase-<?php echo $home_slide['key']; ?>" role="tabpanel" aria-hidden="<?php echo $home_slide_index === 0 ? 'false' : 'true'; ?>">
-					<img class="showcase-art" src="layout/img/slides/<?php echo $home_slide['key']; ?>.webp?v=1" alt="" width="1280" height="520"<?php if ($home_slide_index > 0) echo ' loading="lazy"'; ?>>
+					<img class="showcase-art" src="layout/img/slides/<?php echo $home_slide['key']; ?>.webp?v=2" alt="" width="1280" height="520"<?php if ($home_slide_index > 0) echo ' loading="lazy"'; ?>>
 					<div class="showcase-copy">
 						<span class="showcase-eyebrow"><?php echo $home_slide['eyebrow']; ?></span>
 						<h2 class="showcase-title"><?php echo $home_slide['title']; ?></h2>

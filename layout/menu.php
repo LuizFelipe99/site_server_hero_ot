@@ -1,3 +1,16 @@
+<div class="site-topbar">
+	<div class="container">
+		<div class="topbar-links">
+			<a href="<?php echo htmlspecialchars($layout_discord_url); ?>" target="_blank" rel="noopener noreferrer"><?php echo render_discord_icon(); ?> Discord</a>
+			<a href="<?php echo htmlspecialchars($layout_instagram_url); ?>" target="_blank" rel="noopener noreferrer"><i class="fa fa-instagram"></i> Instagram</a>
+			<a href="downloads.php"><i class="fa fa-download"></i> Baixar client</a>
+		</div>
+		<div class="topbar-status">
+			<span class="topbar-online"><span class="status-dot"></span><?php echo (int) $players_online_count; ?> online</span>
+			<span class="topbar-save"><i class="fa fa-refresh"></i> Server save <?php echo home_next_server_save()->format('H:i'); ?></span>
+		</div>
+	</div>
+</div>
 <nav class="site-nav">
 	<div class="container">
 		<a class="nav-brand" href="/"><img src="layout/img/noxum-emblem-small.webp?v=1" alt="" width="128" height="127"><?php echo $layout_server_name; ?></a>
@@ -63,7 +76,6 @@
 			</div>
 			<div class="pull-right nav-account">
 				<ul>
-					<li><a href="<?php echo htmlspecialchars($layout_discord_url); ?>" class="nav-discord" target="_blank" rel="noopener noreferrer"><?php echo render_discord_icon(); ?> Discord</a> </li>
 					<?php if (user_logged_in() === true): ?>
 						<li><a href="myaccount.php" class="nav-account-link"><i class="fa fa-user"></i> Minha conta</a> </li>
 						<li><a href="logout.php" class="nav-cta-ghost"><i class="fa fa-sign-out"></i> Sair</a> </li>
