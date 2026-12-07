@@ -2,6 +2,18 @@
 
 return array(
 	array(
+		'date' => '2026-12-07',
+		'title' => 'Arena de Bosses com explosões, battle pass corrigido e imbuements só na hunt',
+		'tag' => 'Atualização',
+		'items' => array(
+			'Arena de Bosses: a cada 7 segundos o chão marca uma área 3x3 no pé de cada player. Em 3 segundos ela explode e tira 50% da vida máxima. Se dois players ficarem juntos, as áreas se somam. Fique parado e você morre.',
+			'Arena de Bosses: os corpos da dupla anterior somem quando a próxima dupla nasce, então a arena não fica mais cheia de corpos.',
+			'Battle Pass: corrigido o bug que mostrava o dia 3 como "Claimed" sem a missão ter sido entregue, travando o progresso. Quem estava preso volta a poder entregar os itens e seguir.',
+			'Battle Pass: o progresso não interfere mais na Cobra quest, na Rift quest, no Master Artisan e nas magias de quest. Os jogadores que ficaram bloqueados na Cobra ou na Rift quest foram liberados.',
+			'Imbuements: capacidade, velocidade e paralysis removal agora só gastam tempo em combate, fora de PZ, como todos os outros. Antes, eles gastavam o tempo todo com o player online.',
+		),
+	),
+	array(
 		'date' => '2026-12-06',
 		'title' => 'Nova Arena de Bosses: 84 bosses, 48 arenas e presets premium',
 		'tag' => 'Lançamento',
