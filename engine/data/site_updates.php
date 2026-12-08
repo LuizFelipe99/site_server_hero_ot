@@ -15,6 +15,7 @@ return array(
 			'Quem teve a roda zerada precisa redistribuir os pontos. Os pontos continuam disponíveis, é só colocar de novo.',
 			'Arena de Bosses: a área que vai explodir agora aparece com um novo efeito, um quadrado vermelho que vai enchendo e fica laranja no momento da explosão, no lugar dos espinhos. Ele dura os mesmos 3 segundos do aviso, então dá para ver exatamente quanto tempo falta para sair.',
 			'Atualize o client pelo launcher para ver o efeito novo da Arena de Bosses.',
+			'Venda nos NPCs: a loot pouch agora fica sempre em primeiro na lista de troca, mesmo usando a busca. Vender a pouch vende todo o loot de dentro dela de uma vez.',
 		),
 	),
 	array(
