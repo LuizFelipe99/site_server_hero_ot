@@ -2,6 +2,17 @@
 
 return array(
 	array(
+		'date' => '2026-12-08',
+		'title' => 'Roda do Destino corrigida',
+		'tag' => 'Correção',
+		'items' => array(
+			'Roda do Destino: corrigido o bug que zerava os pontos da roda de alguns personagens. Junto com a roda, ele também podia apagar as gemas, o progresso do bosstiary, o histórico da forja e as bounty/weekly tasks.',
+			'Roda do Destino (Sorcerer e Druid): os slots que melhoram "qualquer magia de foco", "qualquer magia especial" e as magias Forked agora aplicam o bônus de verdade. Antes, esse bônus não chegava em magias como Eternal Winter, Hell\'s Core, Rage of the Skies, Forked Thorns e Forked Glacier.',
+			'Roda do Destino (todas as vocações): o aumento de área que a magia ganha no grau 1 agora continua valendo nos graus 2 e 3.',
+			'Quem teve a roda zerada precisa redistribuir os pontos. Os pontos continuam disponíveis, é só colocar de novo.',
+		),
+	),
+	array(
 		'date' => '2026-12-07',
 		'title' => 'Arena de Bosses com explosões, battle pass corrigido e imbuements só na hunt',
 		'tag' => 'Atualização',
