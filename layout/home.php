@@ -9,6 +9,7 @@
 	$home_latest_deaths = home_list_latest_deaths();
 	$home_newest_characters = home_list_newest_characters();
 	$home_week_day_labels = array('Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb');
+	$home_daily_boss = daily_boss_summary();
 ?>
 <section class="home">
 	<div class="showcase" data-showcase data-showcase-interval="7000">
@@ -120,14 +121,22 @@
 							if ($home_calendar_day['isPast']) $home_day_classes .= ' is-past';
 							if (!empty($home_calendar_day['events'])) $home_day_classes .= ' has-event';
 							$home_day_titles = array();
-							foreach ($home_calendar_day['events'] as $home_day_event) $home_day_titles[] = $home_day_event['name'];
+							$home_day_dot_colors = array();
+							if ($home_calendar_day['dailyBoss'] !== null) {
+								$home_day_titles[] = 'Boss diário: ' . $home_calendar_day['dailyBoss']['name'];
+								$home_day_dot_colors[] = $home_calendar_day['dailyBoss']['color'];
+							}
+							foreach ($home_calendar_day['events'] as $home_day_event) {
+								$home_day_titles[] = $home_day_event['name'];
+								$home_day_dot_colors[] = $home_day_event['color'];
+							}
 						?>
 						<span class="<?php echo $home_day_classes; ?>"<?php if (!empty($home_day_titles)): ?> title="<?php echo htmlspecialchars(implode(', ', $home_day_titles)); ?>"<?php endif; ?>>
 							<?php echo $home_calendar_day['number']; ?>
-							<?php if (!empty($home_calendar_day['events'])): ?>
+							<?php if (!empty($home_day_dot_colors)): ?>
 								<span class="home-calendar-dots">
-									<?php foreach (array_slice($home_calendar_day['events'], 0, 3) as $home_day_event): ?>
-										<i style="background: <?php echo htmlspecialchars($home_day_event['color']); ?>;"></i>
+									<?php foreach (array_slice($home_day_dot_colors, 0, 3) as $home_day_dot_color): ?>
+										<i style="background: <?php echo htmlspecialchars($home_day_dot_color); ?>;"></i>
 									<?php endforeach; ?>
 								</span>
 							<?php endif; ?>
@@ -141,6 +150,12 @@
 				<ul class="home-agenda-list">
 					<li><i class="fa fa-refresh"></i><div><b><?php echo $home_next_server_save->format('H:i'); ?> · Server save</b><span>O servidor reinicia e aplica as atualizações.</span></div></li>
 					<li><i class="fa fa-star"></i><div><b><?php echo $home_next_server_save->format('H:i'); ?> · Novos boostados</b><span>Criatura e boss boostados trocam a cada server save.</span></div></li>
+					<?php if ($home_daily_boss !== null): ?>
+						<li><i class="fa fa-fire"></i><div><b><?php echo $home_daily_boss['openTime']; ?> · Portal do boss diário</b><span>O boss nasce às <?php echo $home_daily_boss['spawnTime']; ?>. O portal fecha 30 segundos depois que ele morre.</span></div></li>
+						<?php foreach ($home_daily_boss['rotation'] as $home_daily_boss_entry): ?>
+							<li class="home-agenda-boss"><i class="fa fa-circle" style="color: <?php echo htmlspecialchars($home_daily_boss_entry['color']); ?>;"></i><div><b><?php echo htmlspecialchars($home_daily_boss_entry['name']); ?><?php if ($home_daily_boss_entry['title'] !== ''): ?>, <?php echo htmlspecialchars($home_daily_boss_entry['title']); ?><?php endif; ?></b><span><?php echo daily_boss_describe_weekdays($home_daily_boss_entry['weekdays']); ?></span></div></li>
+						<?php endforeach; ?>
+					<?php endif; ?>
 				</ul>
 
 				<h3>Eventos do mês</h3>

@@ -235,6 +235,7 @@ function home_build_calendar_month() {
 			'isToday' => $dayDate->format('Y-m-d') === $today->format('Y-m-d'),
 			'isPast' => $dayDate < $today,
 			'events' => $dayEvents,
+			'dailyBoss' => daily_boss_for_date($dayDate),
 		);
 	}
 

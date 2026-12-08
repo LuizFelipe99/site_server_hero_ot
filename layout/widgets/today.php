@@ -5,6 +5,8 @@
 	$today_next_server_save = home_next_server_save();
 	$today_server_save_timestamp = $today_next_server_save->getTimestamp();
 	$today_boosted_labels = array('boss' => 'Boss boostado', 'creature' => 'Criatura boostada');
+	$today_daily_boss = daily_boss_for_date(new DateTime('today', home_timezone()));
+	$today_daily_boss_summary = daily_boss_summary();
 ?>
 <div class="well widget today-widget">
 	<div class="header">
@@ -31,6 +33,13 @@
 				</div>
 			</div>
 		<?php endforeach; ?>
+
+		<?php if ($today_daily_boss !== null && $today_daily_boss_summary !== null): ?>
+			<div class="today-daily-boss">
+				<span class="today-label"><i class="fa fa-fire"></i> Boss diário · <?php echo $today_daily_boss_summary['openTime']; ?></span>
+				<span class="today-name" style="color: <?php echo htmlspecialchars($today_daily_boss['color']); ?>;"><?php echo htmlspecialchars($today_daily_boss['name']); ?></span>
+			</div>
+		<?php endif; ?>
 
 		<div class="today-countdown">
 			<span class="today-label"><i class="fa fa-refresh"></i> Server save às <?php echo $today_next_server_save->format('H:i'); ?></span>

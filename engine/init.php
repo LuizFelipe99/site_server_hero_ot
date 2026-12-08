@@ -45,6 +45,7 @@ require_once 'function/server_events.php';
 require_once 'function/server_info.php';
 require_once 'function/home.php';
 require_once 'function/houses.php';
+require_once 'function/daily_boss.php';
 require_once 'function/itemparser/itemlistparser.php';
 
 if (isset($_SESSION['token'])) {
