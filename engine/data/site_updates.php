@@ -11,6 +11,7 @@ return array(
 			'Roda do Destino (todas as vocações): o aumento de área que a magia ganha no grau 1 agora continua valendo nos graus 2 e 3.',
 			'Quem teve a roda zerada precisa redistribuir os pontos. Os pontos continuam disponíveis, é só colocar de novo.',
 			'Arena de Bosses: a área que vai explodir agora aparece com um novo efeito, um quadrado vermelho que vai enchendo e fica laranja no momento da explosão, no lugar dos espinhos. Ele dura os mesmos 3 segundos do aviso, então dá para ver exatamente quanto tempo falta para sair.',
+			'Atualize o client pelo launcher para ver o efeito novo da Arena de Bosses.',
 		),
 	),
 	array(
