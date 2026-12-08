@@ -113,3 +113,18 @@ function daily_boss_summary() {
 		'rotation' => daily_boss_weekly_rotation(),
 	);
 }
+
+function daily_boss_upcoming_days($day_count) {
+	$upcoming_days = array();
+	$current_day = new DateTime('today', home_timezone());
+	for ($day_offset = 0; $day_offset < $day_count; $day_offset++) {
+		$upcoming_days[] = array(
+			'weekday' => DAILY_BOSS_WEEKDAY_LABELS[(int) $current_day->format('w')],
+			'date' => $current_day->format('d/m'),
+			'isToday' => $day_offset === 0,
+			'boss' => daily_boss_for_date($current_day),
+		);
+		$current_day = (clone $current_day)->modify('+1 day');
+	}
+	return $upcoming_days;
+}

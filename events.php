@@ -1,6 +1,7 @@
 <?php require_once 'engine/init.php'; include 'layout/overall/header.php';
 
 const UPCOMING_EVENTS_LIMIT = 6;
+const DAILY_BOSS_DAYS_SHOWN = 7;
 const EVENT_DISPLAY_DATE_FORMAT = 'd/m';
 
 function count_server_event_remaining_days($server_event) {
@@ -38,6 +39,8 @@ function render_server_event_card($server_event, $is_active) {
 	<?php
 }
 
+$daily_boss_summary = daily_boss_summary();
+$daily_boss_days = $daily_boss_summary === null ? array() : daily_boss_upcoming_days(DAILY_BOSS_DAYS_SHOWN);
 $active_server_events = list_active_server_events();
 $upcoming_server_events = array_slice(list_upcoming_server_events(), 0, UPCOMING_EVENTS_LIMIT);
 ?>
@@ -45,8 +48,31 @@ $upcoming_server_events = array_slice(list_upcoming_server_events(), 0, UPCOMING
 	<div class="register-hero">
 		<span class="register-eyebrow"><i class="fa fa-calendar"></i> Eventos</span>
 		<h1>Eventos do Noxum OT</h1>
-		<p>Bônus que estão valendo agora no servidor e os próximos que vêm por aí. Os eventos também aparecem na aba Eventos do launcher.</p>
+		<p>O boss diário de cada dia, os bônus que estão valendo agora e os próximos que vêm por aí. Tudo isso também aparece na agenda do launcher.</p>
 	</div>
+
+	<?php if ($daily_boss_summary !== null): ?>
+		<h2 class="events-section-title">Boss diário</h2>
+		<div class="daily-boss-panel">
+			<p class="daily-boss-schedule"><i class="fa fa-fire"></i> O portal abre todo dia às <b><?php echo $daily_boss_summary['openTime']; ?></b> e o boss nasce às <b><?php echo $daily_boss_summary['spawnTime']; ?></b>. O portal fecha 30 segundos depois que ele morre. Dentro da arena não há PvP.</p>
+			<ol class="daily-boss-week">
+				<?php foreach ($daily_boss_days as $daily_boss_day): ?>
+					<li class="daily-boss-day<?php if ($daily_boss_day['isToday']) echo ' is-today'; ?>"<?php if ($daily_boss_day['boss'] !== null): ?> style="--boss-color: <?php echo htmlspecialchars($daily_boss_day['boss']['color']); ?>;"<?php endif; ?>>
+						<span class="daily-boss-weekday"><?php echo $daily_boss_day['isToday'] ? 'Hoje' : $daily_boss_day['weekday']; ?></span>
+						<span class="daily-boss-date"><?php echo $daily_boss_day['date']; ?></span>
+						<?php if ($daily_boss_day['boss'] !== null): ?>
+							<span class="daily-boss-name"><?php echo htmlspecialchars($daily_boss_day['boss']['name']); ?></span>
+							<?php if ($daily_boss_day['boss']['title'] !== ''): ?>
+								<span class="daily-boss-title"><?php echo htmlspecialchars($daily_boss_day['boss']['title']); ?></span>
+							<?php endif; ?>
+						<?php else: ?>
+							<span class="daily-boss-title">Sem boss</span>
+						<?php endif; ?>
+					</li>
+				<?php endforeach; ?>
+			</ol>
+		</div>
+	<?php endif; ?>
 
 	<h2 class="events-section-title">Acontecendo agora</h2>
 	<?php if (empty($active_server_events)): ?>
