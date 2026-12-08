@@ -3,9 +3,12 @@
 return array(
 	array(
 		'date' => '2026-12-08',
-		'title' => 'Roda do Destino corrigida e novo aviso na Arena de Bosses',
+		'title' => 'Boss diário, Roda do Destino corrigida e novo aviso na Arena de Bosses',
 		'tag' => 'Atualização',
 		'items' => array(
+			'Boss diário: todo dia às 21:00 um portal abre em Thais e leva para a arena do boss diário. O boss nasce às 21:05, e o portal fecha 30 segundos depois que ele morre. Dentro da arena há um portal de saída.',
+			'Boss diário: são dois guardiões que se revezam. Umbrath, the Ashen Warden, aparece aos domingos, segundas, quartas e sextas. Pyrrhax, the Crimson Warden, aparece às terças, quintas e sábados. Os dois têm muita vida e batem forte, então vá preparado e em grupo.',
+			'Boss diário: dentro da arena não há PvP, ninguém consegue atacar outro jogador. A agenda dos bosses aparece no calendário do site, na página de Eventos e na agenda do launcher.',
 			'Roda do Destino: corrigido o bug que zerava os pontos da roda de alguns personagens. Junto com a roda, ele também podia apagar as gemas, o progresso do bosstiary, o histórico da forja e as bounty/weekly tasks.',
 			'Roda do Destino (Sorcerer e Druid): os slots que melhoram "qualquer magia de foco", "qualquer magia especial" e as magias Forked agora aplicam o bônus de verdade. Antes, esse bônus não chegava em magias como Eternal Winter, Hell\'s Core, Rage of the Skies, Forked Thorns e Forked Glacier.',
 			'Roda do Destino (todas as vocações): o aumento de área que a magia ganha no grau 1 agora continua valendo nos graus 2 e 3.',
