@@ -2,6 +2,23 @@
 
 return array(
 	array(
+		'date' => '2026-12-09',
+		'title' => 'Barra de vida dos bosses, painel da Arena de Bosses e modo chase no helper',
+		'tag' => 'Atualização',
+		'items' => array(
+			'Barra de vida dos bosses: ao bater em qualquer boss, aparece no topo da tela uma barra com o outfit, o nome, a vida exata (por exemplo 12.480.000 / 20.000.000) e a porcentagem. Com dois bosses na tela, as barras ficam lado a lado. A barra some quando o boss morre ou sai da tela.',
+			'Barra de vida dos bosses: embaixo da barra aparecem os elementos que o boss resiste, com o ícone e a porcentagem. Quando o boss é imune, aparece "Imune".',
+			'Arena de Bosses: novo painel durante a rodada, com os bosses restantes, o tempo que falta para a dupla atual e o tempo dentro da arena. Ele pode ser arrastado para qualquer lugar da tela e lembra onde você deixou. O botão PT/EN troca o idioma.',
+			'Arena de Bosses: quando o chão é marcado, os campos de fogo, veneno, energia e outros que estavam na área 3x3 somem, para a marcação ficar bem visível.',
+			'Arena de Bosses: a janela de confirmação ficou mais curta. Ela mostra só as regras principais, com o aviso de morte em destaque, e o botão "Ver mais" abre o resto.',
+			'Helper: novo modo chase no Auto Target. Com a opção "Perseguir o alvo" ligada, o personagem anda atrás do alvo atual. Ele não funciona junto com o "Manter distância" e fica pausado enquanto você está paralisado.',
+			'Correção: depois do server save de ontem, algumas magias e runas deixaram de funcionar para todos. Isso foi corrigido ainda na mesma noite.',
+			'Correção: a barra de ações não dá mais erro quando tem uma runa nela.',
+			'Correção: a janela de Habilidades mostrava o Damage Reflection como porcentagem (por exemplo 3200%). Agora mostra o valor certo, que é um dano fixo devolvido a cada golpe corpo a corpo.',
+			'Atualize o client pelo launcher para ver a barra de vida dos bosses, o painel da Arena e o modo chase.',
+		),
+	),
+	array(
 		'date' => '2026-12-08',
 		'title' => 'Boss diário, Roda do Destino corrigida e novo aviso na Arena de Bosses',
 		'tag' => 'Atualização',
